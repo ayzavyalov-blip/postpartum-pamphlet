@@ -1,0 +1,937 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>После родов: нутриенты, восстановление и планирование беременности</title>
+<meta name="description" content="Подробная интерактивная памятка для женщин после родов: микронутриенты, контрацепция, подготовка к следующей беременности. 4 сценария, дозы и формы приёма из КР Минздрава, ВОЗ, FIGO со ссылками на источники.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=PT+Sans:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#2b2b33; --ink-soft:#5b5b66; --paper:#fdfcfa; --card:#ffffff;
+  --line:#e8e6e1; --radius:16px; --radius-sm:10px;
+  --c1:#e8821e; --c1-bg:#fdf3e6; --c1-soft:#fbe3c4;
+  --c2:#6b4fa3; --c2-bg:#f3effa; --c2-soft:#e3d9f3;
+  --c3:#2e8b4f; --c3-bg:#edf7ef; --c3-soft:#cfeeda;
+  --c4:#2b5fb8; --c4-bg:#eef3fb; --c4-soft:#d6e3f7;
+  --danger:#c0392b; --danger-bg:#fdeeec;
+  --warn:#b8860b; --warn-bg:#fbf6e7;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'PT Sans',system-ui,sans-serif;color:var(--ink);background:var(--paper);line-height:1.58;font-size:16px}
+h1,h2,h3,.font-display{font-family:'Nunito',system-ui,sans-serif}
+a{color:inherit}
+.wrap{max-width:1000px;margin:0 auto;padding:0 18px}
+
+header{padding:42px 0 6px;text-align:center}
+.eyebrow{font-family:'Nunito';font-weight:800;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft)}
+header h1{font-size:clamp(26px,4.5vw,40px);font-weight:900;line-height:1.15;margin:10px 0 12px}
+header p.lead{max-width:700px;margin:0 auto;color:var(--ink-soft)}
+
+.selector{margin:28px auto 8px;max-width:700px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:0 8px 30px rgba(40,40,60,.06)}
+.q{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:14px}
+.q:last-of-type{margin-bottom:0}
+.q-label{font-family:'Nunito';font-weight:800;flex:1 1 220px}
+.q .opts{display:flex;gap:8px}
+.opt{font-family:'Nunito';font-weight:700;border:2px solid var(--line);background:#fff;border-radius:999px;padding:8px 20px;cursor:pointer;font-size:15px;transition:.15s}
+.opt:hover{border-color:#bbb}
+.opt[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.go{display:none;margin-top:16px;width:100%;border:none;border-radius:999px;padding:13px;font-family:'Nunito';font-weight:800;font-size:16px;color:#fff;cursor:pointer}
+.go.show{display:block}
+
+nav.scenarios{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:26px 0 8px}
+nav.scenarios a{display:block;text-decoration:none;border-radius:var(--radius-sm);padding:12px;font-family:'Nunito';font-weight:800;font-size:13.5px;line-height:1.3;border:1px solid transparent;transition:.15s}
+nav.scenarios a small{display:block;font-weight:600;color:var(--ink-soft);font-family:'PT Sans';font-size:12.5px;margin-top:3px}
+nav.scenarios a:hover{transform:translateY(-2px)}
+.t1{background:var(--c1-bg);border-color:var(--c1-soft)!important;color:var(--c1)}
+.t2{background:var(--c2-bg);border-color:var(--c2-soft)!important;color:var(--c2)}
+.t3{background:var(--c3-bg);border-color:var(--c3-soft)!important;color:var(--c3)}
+.t4{background:var(--c4-bg);border-color:var(--c4-soft)!important;color:var(--c4)}
+@media(max-width:680px){nav.scenarios{grid-template-columns:repeat(2,1fr)}}
+
+section.scenario{margin:46px 0;border-radius:var(--radius);padding:30px clamp(16px,4vw,36px) 26px;border:1px solid;scroll-margin-top:14px}
+#s1{background:var(--c1-bg);border-color:var(--c1-soft)}
+#s2{background:var(--c2-bg);border-color:var(--c2-soft)}
+#s3{background:var(--c3-bg);border-color:var(--c3-soft)}
+#s4{background:var(--c4-bg);border-color:var(--c4-soft)}
+.s-tag{display:inline-block;font-family:'Nunito';font-weight:800;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#fff;border-radius:999px;padding:5px 14px;margin-bottom:12px}
+section h2{font-size:clamp(21px,3.2vw,28px);font-weight:900;line-height:1.2;margin-bottom:8px}
+section p.intro{color:var(--ink-soft);max-width:720px;margin-bottom:8px}
+.sub{font-family:'Nunito';font-weight:800;font-size:13px;letter-spacing:.1em;text-transform:uppercase;margin:26px 0 12px}
+
+/* нумерованные шаги-карта */
+.steps{display:grid;gap:10px}
+.steps .stp{display:flex;gap:14px;background:var(--card);border:1.5px solid var(--line);border-radius:var(--radius-sm);padding:14px 16px}
+.steps .num{flex:0 0 34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Nunito';font-weight:900;font-size:15px;color:#fff}
+.steps .stp .ttl{font-family:'Nunito';font-weight:800;font-size:15.5px;margin-bottom:3px}
+.steps .stp .ttl .when{font-weight:700;font-size:11.5px;letter-spacing:.05em;text-transform:uppercase;border-radius:6px;padding:2px 8px;margin-left:8px;vertical-align:middle}
+.steps .stp p{font-size:14.5px;color:var(--ink-soft)}
+.steps .stp p+p{margin-top:5px}
+.f1 .num{background:var(--c1)} .f1 .when{background:var(--c1-soft);color:var(--c1)}
+.f2 .num{background:var(--c2)} .f2 .when{background:var(--c2-soft);color:var(--c2)}
+.f3 .num{background:var(--c3)} .f3 .when{background:var(--c3-soft);color:var(--c3)}
+.f4 .num{background:var(--c4)} .f4 .when{background:var(--c4-soft);color:var(--c4)}
+
+/* карточки нутриентов */
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:720px){.grid{grid-template-columns:1fr}}
+details.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius-sm);overflow:hidden}
+details.card summary{list-style:none;cursor:pointer;padding:14px 16px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+details.card summary::-webkit-details-marker{display:none}
+details.card summary .dose{margin-left:auto;font-family:'Nunito';font-weight:800;font-size:13px;white-space:nowrap}
+details.card summary b{font-family:'Nunito';font-weight:800;font-size:15.5px}
+details.card summary::after{content:"+";font-family:'Nunito';font-weight:800;font-size:18px;color:var(--ink-soft);margin-left:6px;line-height:1}
+details.card[open] summary::after{content:"–"}
+details.card .body{padding:0 16px 15px;font-size:14.5px;color:var(--ink-soft)}
+details.card .body .lab{font-family:'Nunito';font-weight:800;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink);display:block;margin:11px 0 3px}
+details.card .body p{margin:0}
+details.card .body .src{display:block;margin-top:11px;font-size:13px;padding-top:9px;border-top:1px dashed var(--line)}
+.src a{color:inherit;text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px}
+.d1 summary .dose{color:var(--c1)} .d2 summary .dose{color:var(--c2)}
+.d3 summary .dose{color:var(--c3)} .d4 summary .dose{color:var(--c4)}
+
+/* триаж */
+.triage{background:var(--card);border:1px solid var(--line);border-radius:var(--radius-sm);padding:6px 18px;margin:12px 0}
+.triage .row{display:flex;gap:12px;align-items:flex-start;padding:11px 0;border-bottom:1px dashed var(--line)}
+.triage .row:last-child{border-bottom:none}
+.triage .lvl{font-family:'Nunito';font-weight:800;font-size:11px;letter-spacing:.05em;text-transform:uppercase;white-space:nowrap;border-radius:6px;padding:3px 9px;margin-top:1px;color:#fff}
+.lvl-now{background:var(--danger)} .lvl-soon{background:var(--warn)} .lvl-plan{background:#5b8a72}
+.triage .row p{font-size:14px}
+.triage .row p b{font-family:'Nunito'}
+
+/* красные флаги по срокам */
+.flags{display:grid;gap:10px;margin:6px 0 0}
+.flags .fbox{background:var(--card);border:1px solid var(--line);border-left-width:5px;border-radius:var(--radius-sm);padding:13px 16px}
+.flags .fbox.now{border-left-color:var(--danger)}
+.flags .fbox.early{border-left-color:var(--warn)}
+.flags .fbox.late{border-left-color:#5b8a72}
+.flags .fbox.mind{border-left-color:#3a7bb8}
+.flags .fhead{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+.flags .fhead b{font-family:'Nunito';font-weight:800;font-size:15px}
+.flags .fhead .term{font-family:'Nunito';font-weight:800;font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:var(--ink-soft);background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:2px 8px}
+.flags .fbox.now .fhead b{color:var(--danger)}
+.flags ul{margin:0;padding-left:18px;font-size:14px;color:var(--ink-soft)}
+.flags ul li{margin:3px 0}
+.flags ul li b{font-family:'Nunito';color:var(--ink);font-weight:700}
+.flags .act{display:block;margin-top:7px;font-size:13.5px;font-weight:700;font-family:'Nunito'}
+.flags .fbox.now .act{color:var(--danger)} .flags .fbox.early .act{color:var(--warn)}
+.flags .fbox.late .act{color:#477a5e} .flags .fbox.mind .act{color:#3a7bb8}
+
+.alert{background:var(--danger-bg);border:1.5px solid var(--danger);border-radius:var(--radius-sm);padding:14px 16px;margin:16px 0 4px}
+.alert b{font-family:'Nunito';font-weight:800;color:var(--danger)}
+.note{background:var(--card);border:1px dashed var(--line);border-radius:var(--radius-sm);padding:13px 16px;margin:14px 0 0;font-size:14.5px;color:var(--ink-soft)}
+.note b{font-family:'Nunito';color:var(--ink)}
+.flag{background:var(--warn-bg);border:1.5px solid var(--warn);border-radius:var(--radius-sm);padding:13px 16px;margin:14px 0 0;font-size:14px}
+.flag b{font-family:'Nunito';font-weight:800;color:var(--warn)}
+
+/* российский контекст */
+.ru{background:linear-gradient(180deg,rgba(255,255,255,.5),var(--card));border:1px solid var(--line);border-radius:var(--radius-sm);padding:16px 18px;margin:6px 0 0}
+.ru .rt{font-family:'Nunito';font-weight:900;font-size:15px;display:flex;align-items:center;gap:9px;margin-bottom:10px}
+.ru .rt .badge{font-size:11px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:#fff;border-radius:6px;padding:3px 9px}
+.ru .ritem{display:flex;gap:11px;padding:8px 0;border-bottom:1px dashed var(--line);font-size:14px}
+.ru .ritem:last-child{border-bottom:none}
+.ru .ritem .ic{flex:0 0 26px;font-family:'Nunito';font-weight:900;font-size:13px;text-align:center;line-height:1.5}
+.ru .ritem b{font-family:'Nunito';font-weight:800}
+.ru .ritem .num{font-family:'Nunito';font-weight:900}
+.ru1 .badge{background:var(--c1)} .ru1 .ic{color:var(--c1)} .ru1 .num{color:var(--c1)}
+.ru2 .badge{background:var(--c2)} .ru2 .ic{color:var(--c2)} .ru2 .num{color:var(--c2)}
+.ru3 .badge{background:var(--c3)} .ru3 .ic{color:var(--c3)} .ru3 .num{color:var(--c3)}
+.ru4 .badge{background:var(--c4)} .ru4 .ic{color:var(--c4)} .ru4 .num{color:var(--c4)}
+.ru .src{display:block;margin-top:10px;font-size:12.5px;color:var(--ink-soft);padding-top:9px;border-top:1px dashed var(--line)}
+.ru .src a{text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px}
+
+/* ru-food inline hint inside cards */
+.ru-food{display:block;margin:9px 0 0;font-size:13.5px;color:var(--ink);background:var(--paper);border-radius:8px;padding:8px 11px}
+.ru-food b{font-family:'Nunito';font-weight:800}
+
+/* research note (new evidence) inside cards */
+.evi{display:block;margin:9px 0 0;font-size:13.5px;color:var(--ink);border-left:3px solid #b08; border-left-color:#9b59b6;background:rgba(155,89,182,.06);border-radius:0 8px 8px 0;padding:8px 11px}
+.evi b{font-family:'Nunito';font-weight:800;color:#7d3c98}
+.evi .tag{font-family:'Nunito';font-weight:800;font-size:10.5px;letter-spacing:.05em;text-transform:uppercase;color:#fff;background:#9b59b6;border-radius:5px;padding:2px 7px;margin-right:6px}
+
+/* сезонная шкала витамина D — внутри карточки витамина D */
+.season-mini{display:block;margin:12px 0 0}
+.season-mini .smt{font-family:'Nunito';font-weight:800;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink);display:block;margin-bottom:7px}
+.smrow{display:grid;grid-template-columns:repeat(12,1fr);gap:3px}
+@media(max-width:680px){.smrow{grid-template-columns:repeat(6,1fr)}}
+.smrow .smc{border-radius:7px;padding:7px 2px;text-align:center;border:1px solid transparent}
+.smrow .smc .smn{font-family:'Nunito';font-weight:800;font-size:11px;display:block}
+.smrow .smc .sms{display:block;font-size:8px;margin-top:2px;line-height:1.1}
+.smc.off{background:#eef3fb;border-color:var(--c4-soft)} .smc.off .smn{color:var(--c4)} .smc.off .sms{color:var(--c4)}
+.smc.low{background:#fdf3e6;border-color:var(--c1-soft)} .smc.low .smn{color:var(--c1)} .smc.low .sms{color:var(--c1)}
+.smc.on{background:#edf7ef;border-color:var(--c3-soft)} .smc.on .smn{color:var(--c3)} .smc.on .sms{color:var(--c3)}
+.season-mini .smleg{margin-top:9px;display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--ink-soft)}
+.season-mini .smleg span{display:inline-flex;align-items:flex-start;gap:7px}
+.season-mini .smleg i{width:11px;height:11px;border-radius:3px;margin-top:2px;flex:0 0 11px;display:inline-block}
+.season-mini .smleg .lo{background:#eef3fb;border:1px solid var(--c4-soft)}
+.season-mini .smleg .lm{background:#fdf3e6;border:1px solid var(--c1-soft)}
+.season-mini .smleg .ln{background:#edf7ef;border:1px solid var(--c3-soft)}
+
+/* мини-шкала сезонности внутри карточки витамина D */
+
+/* российский контекст */
+.ru-ctx{margin:50px 0}
+.ru-ctx h2{font-weight:900;font-size:clamp(20px,3vw,26px);margin-bottom:6px}
+.ru-ctx>p{color:var(--ink-soft);margin-bottom:18px;max-width:740px}
+.stat-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+@media(max-width:720px){.stat-grid{grid-template-columns:1fr}}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:var(--radius-sm);padding:16px 18px;border-top:4px solid var(--ink)}
+.stat .big{font-family:'Nunito';font-weight:900;font-size:30px;line-height:1;letter-spacing:-.01em}
+.stat .cap{font-family:'Nunito';font-weight:800;font-size:13.5px;margin:6px 0 5px}
+.stat p{font-size:13.5px;color:var(--ink-soft)}
+.stat .src{display:block;margin-top:9px;font-size:12.5px;padding-top:8px;border-top:1px dashed var(--line)}
+.stat.s-d{border-top-color:var(--c4)} .stat.s-i{border-top-color:var(--c1)}
+.stat.s-fe{border-top-color:var(--danger)} .stat.s-fish{border-top-color:var(--c3)}
+.stat .big.cd{color:var(--c4)} .stat .big.ci{color:var(--c1)} .stat .big.cfe{color:var(--danger)} .stat .big.cfish{color:var(--c3)}
+.ru-note{background:var(--warn-bg);border:1.5px solid var(--warn);border-radius:var(--radius-sm);padding:14px 16px;margin-top:14px;font-size:14px}
+.ru-note b{font-family:'Nunito';font-weight:800;color:var(--warn)}
+.ru-food{display:block;margin-top:7px;color:var(--ink);font-size:14px}
+.ru-food b{font-family:'Nunito';font-weight:700}
+
+.compare{margin:50px 0}
+.compare h2{font-weight:900;font-size:clamp(20px,3vw,26px);margin-bottom:6px}
+.compare>p{color:var(--ink-soft);margin-bottom:16px;max-width:720px}
+.table-scroll{overflow-x:auto;border:1px solid var(--line);border-radius:var(--radius-sm);background:var(--card)}
+table{border-collapse:collapse;width:100%;min-width:700px;font-size:14px}
+th,td{padding:11px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+thead th{font-family:'Nunito';font-weight:800;font-size:12.5px}
+thead th.h1{color:var(--c1);background:var(--c1-bg)} thead th.h2{color:var(--c2);background:var(--c2-bg)}
+thead th.h3{color:var(--c3);background:var(--c3-bg)} thead th.h4{color:var(--c4);background:var(--c4-bg)}
+tbody tr:last-child td{border-bottom:none}
+tbody th{font-family:'Nunito';font-weight:800;font-size:13.5px;white-space:nowrap}
+
+.sources{margin:50px 0 0;border-top:3px solid var(--ink);padding-top:24px}
+.sources h2{font-weight:900;font-size:clamp(20px,3vw,26px);margin-bottom:6px}
+.sources>p{color:var(--ink-soft);margin-bottom:16px;max-width:720px}
+.src-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media(max-width:900px){.src-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:720px){.src-grid{grid-template-columns:1fr}}
+.src-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius-sm);padding:14px 16px}
+.src-card .kicker{font-family:'Nunito';font-weight:800;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft)}
+.src-card ul{list-style:none;margin-top:8px}
+.src-card li{font-size:13.5px;padding:7px 0;border-bottom:1px dashed var(--line);line-height:1.45}
+.src-card li:last-child{border-bottom:none}
+.src-card li a{text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px}
+.src-card li .y{font-family:'Nunito';font-weight:800;font-size:12px;color:var(--ink-soft)}
+
+footer{margin:44px 0 36px;padding-top:18px;border-top:1px solid var(--line);font-size:13px;color:var(--ink-soft);text-align:center}
+footer b{font-family:'Nunito'}
+.highlighted{outline:3px solid currentColor;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.opt,nav.scenarios a{transition:none}}
+@media print{.selector,nav.scenarios,.go{display:none!important}details.card[open] .body,details.card .body{display:block!important}details.card .body{padding:0 16px 15px!important}section.scenario{break-inside:avoid}}
+</style>
+</head>
+<body>
+
+<header class="wrap">
+  <div class="eyebrow">Памятка для женщин после родов</div>
+  <h1>Нутриенты, восстановление<br>и планирование беременности</h1>
+  <p class="lead">Четыре сценария — в зависимости от того, кормите ли вы грудью и планируете ли следующую беременность. Ответьте на два вопроса, и памятка откроет ваш раздел. Внутри каждого блока — зачем нужен нутриент, в какой форме и как его принимать, на что смотреть в анализах, «красные флаги» по срокам после родов, российский контекст (наш климат, доступные продукты, типичные дефициты) и свежие исследования (холин, внутривенное железо, омега-3 и настроение). Все дозы — ориентиры из клинических рекомендаций; индивидуально уточняются с врачом.</p>
+
+  <div class="selector" id="selector">
+    <div class="q">
+      <div class="q-label">1. Кормите грудью?</div>
+      <div class="opts" data-q="bf">
+        <button class="opt" data-v="yes" aria-pressed="false">Да</button>
+        <button class="opt" data-v="no" aria-pressed="false">Нет</button>
+      </div>
+    </div>
+    <div class="q">
+      <div class="q-label">2. Планируете следующую беременность?</div>
+      <div class="opts" data-q="plan">
+        <button class="opt" data-v="yes" aria-pressed="false">Да</button>
+        <button class="opt" data-v="no" aria-pressed="false">Пока нет</button>
+      </div>
+    </div>
+    <button class="go" id="goBtn">Открыть мой раздел →</button>
+  </div>
+</header>
+
+<div class="wrap">
+  <nav class="scenarios" aria-label="Разделы памятки">
+    <a class="t1" href="#s1">ГВ + планирую<small>раздел 1</small></a>
+    <a class="t2" href="#s2">ГВ + пока не планирую<small>раздел 2</small></a>
+    <a class="t3" href="#s3">Без ГВ + планирую<small>раздел 3</small></a>
+    <a class="t4" href="#s4">Без ГВ + пока не планирую<small>раздел 4</small></a>
+  </nav>
+
+
+  <!-- ===== РАЗДЕЛ 1 ===== -->
+  <section class="scenario" id="s1">
+    <span class="s-tag" style="background:var(--c1)">Раздел 1</span>
+    <h2 style="color:var(--c1)">Кормлю грудью · Готовлюсь к следующей беременности</h2>
+    <p class="intro">Организм одновременно восстанавливается после родов и поддерживает лактацию. Главная идея прегравидарной подготовки — закрыть дефициты и начать приём фолиевой кислоты и йода <b>за 2–3 месяца до зачатия</b>: нервная трубка ребёнка формируется в первые 28 дней, ещё до того как женщина узнаёт о беременности, поэтому «начать с положительного теста» уже поздно.</p>
+
+    <div class="sub" style="color:var(--c1)">Дорожная карта подготовки — 5 шагов</div>
+    <div class="steps f1">
+      <div class="stp"><div class="num">1</div><div><div class="ttl">Визит к акушеру-гинекологу<span class="when">за 3+ мес</span></div>
+        <p>Расскажите врачу о течении прошлых беременностей и родов (кесарево, кровотечение, преэклампсия, ГСД), о хронических болезнях и обо всех лекарствах, которые принимаете во время ГВ. Отдельно обсудите, продолжать ли кормление при планировании.</p>
+        <p>Здесь же оценивают интервал после прошлых родов и индивидуальные факторы риска, от которых зависит доза фолиевой кислоты.</p></div></div>
+      <div class="stp"><div class="num">2</div><div><div class="ttl">Базовое обследование<span class="when">за 3 мес</span></div>
+        <p>Минимальный набор: общий анализ крови (ОАК) + ферритин, ТТГ (щитовидная железа), 25(OH)D (витамин D), глюкоза крови. По показаниям — биохимия и осмотр стоматолога.</p>
+        <p>Анализы делают заранее, чтобы успеть скорректировать выявленные дефициты <b>до</b> зачатия, а не в первом триместре.</p></div></div>
+      <div class="stp"><div class="num">3</div><div><div class="ttl">Старт базовых нутриентов<span class="when">за 2–3 мес</span></div>
+        <p>Ежедневно и без перерывов: фолиевая кислота 400–800 мкг и калия йодид 200 мкг. Их начинают независимо от результатов анализов — это профилактика, а не лечение.</p></div></div>
+      <div class="stp"><div class="num">4</div><div><div class="ttl">Коррекция дефицитов<span class="when">до зачатия</span></div>
+        <p>Если по анализам выявлены низкий ферритин или дефицит витамина D — врач назначает лечебные дозы железа и колекальциферола и контролирует их до нормализации, чтобы войти в беременность с восполненными запасами.</p></div></div>
+      <div class="stp"><div class="num">5</div><div><div class="ttl">Контрацепция на время подготовки<span class="when">постоянно</span></div>
+        <p>Пока зачатие откладывается, используйте метод, совместимый с ГВ. Когда решите переходить к активному планированию — отменяете контрацепцию, базовые нутриенты к этому моменту уже принимаются.</p></div></div>
+    </div>
+
+    <div class="sub" style="color:var(--c1)">Нутриенты — нажмите карточку, чтобы раскрыть детали</div>
+    <div class="grid">
+      <details class="card d1"><summary><b>Фолиевая кислота</b><span class="dose">400–800 мкг/сут</span></summary>
+        <div class="body">
+          <span class="lab">Зачем</span><p>Снижает риск дефектов нервной трубки у ребёнка (spina bifida, анэнцефалия). Нервная трубка закрывается к 28-му дню, поэтому фолаты нужны уже на момент зачатия.</p>
+          <span class="lab">Форма и приём</span><p>Фолиевая кислота как монопрепарат или в составе комплекса для беременных. Внутрь, ежедневно, в одно и то же время, начиная за 2–3 мес до зачатия и продолжая первые 12 недель беременности. При плохо усваивающихся формах врач может назначить метилфолат.</p>
+          <span class="lab">Доза по факторам риска</span><p>По КР РФ доза зависит не от анализов, а от факторов риска. Стандарт — 400–800 мкг. При дефекте нервной трубки в анамнезе, сахарном диабете, ожирении, приёме антиэпилептических препаратов дозу повышают (до 4–5 мг) — только по назначению врача.</p>
+          <span class="src">Источники: <a href="https://cr.minzdrav.gov.ru/" target="_blank" rel="noopener">КР «Нормальная беременность» (Минздрав, 2024)</a> · <a href="https://www.cochranelibrary.com/cdsr/doi/10.1002/14651858.CD007950.pub3/full" target="_blank" rel="noopener">Cochrane: фолаты до зачатия</a></span></div>
+      </details>
+      <details class="card d1"><summary><b>Холин</b><span class="dose">≈450 мг/сут (ГВ ≈550)</span></summary>
+        <div class="body">
+          <span class="lab">Зачем</span><p>Работает в одной связке с фолиевой кислотой (одноуглеродный обмен), нужен для развития мозга, памяти и печени ребёнка. Большинство женщин недополучают холин с едой.</p>
+          <span class="lab">Источники</span><p>Яичный желток (один из самых богатых источников), печень, мясо, рыба, бобовые, брокколи. Это доступные в РФ продукты — отдельная добавка обычно не нужна, если они есть в рационе.</p>
+          <span class="evi"><span class="tag">Новые данные</span><b>Что говорят исследования.</b> Обзоры 2023–2025 единодушны: потребление холина у беременных чаще ниже нормы. При этом РКИ по влиянию на интеллект ребёнка пока противоречивы — поэтому холин подаётся как важный «нутриент из тарелки», а не обязательная таблетка.</span>
+          <span class="src"><a href="https://www.mdpi.com/2072-6643/17/5/886" target="_blank" rel="noopener">Систематический обзор, Nutrients 2025</a> · <a href="https://www.ncbi.nlm.nih.gov/books/NBK605544/" target="_blank" rel="noopener">CADTH 2024</a></span></div>
+      </details>
+      <details class="card d1"><summary><b>Фолаты (при лактации)</b><span class="dose">500 мкг/сут с учётом пищи</span></summary>
+        <div class="body">
+          <span class="lab">Зачем</span><p>500 мкг/сут — это общая физиологическая потребность в фолатах при грудном вскармливании, а не обязательная доза препарата. Получайте фолаты из зелёных овощей, бобовых, цельнозерновых и обогащённых продуктов.</p>
+          <span class="lab">Как это соотносится с фолиевой кислотой</span><p>Отдельно, за 2–3 мес до зачатия, добавляется <b>фолиевая кислота 400–800 мкг</b> как прегравидарная профилактика (см. карточку выше). Необходимость дополнительной добавки фолатов при ГВ определяет врач.</p>
+          <span class="src"><a href="https://www.rospotrebnadzor.ru/" target="_blank" rel="noopener">МР 2.3.1.0253-21</a> · <a href="https://cr.minzdrav.gov.ru/" target="_blank" rel="noopener">КР Минздрава 2024</a></span></div>
+      </details>
+      <details class="card d1"><summary><b>Йод (калия йодид)</b><span class="dose">290 мкг/сут при ГВ</span></summary>
+        <div class="body">
+          <span class="lab">Зачем</span><p>Нужен для развития мозга ребёнка и нормальной работы щитовидной железы мамы. При ГВ часть йода уходит малышу с молоком, поэтому потребность выше — около 290 мкг/сут (при планировании без ГВ ориентир — 200 мкг).</p>
+          <span class="lab">Форма и приём</span><p>Препарат калия йодида (монопрепарат или в составе комплекса), внутрь, ежедневно. Принимают на этапе планирования, всю беременность и весь период ГВ. Йодированной соли обычно недостаточно.</p>
+          <span class="lab">Когда сначала к врачу</span><p>При заболеваниях щитовидной железы (гипотиреоз, узлы, аутоиммунный тиреоидит) или приёме её препаратов дозу йода согласуют с эндокринологом — самостоятельный приём может быть нежелателен.</p>
+          <span class="ru-food">🇷🇺 <b>Российский контекст:</b> вся территория РФ йододефицитна, среднее потребление ≈80 мкг/сут при целевых 200 мкг (планирование) и 290 мкг (ГВ), йодированную соль использует менее 30% населения. Поэтому соли недостаточно — нужен препарат калия йодида.</span>
+          <span class="src"><a href="https://cr.minzdrav.gov.ru/" target="_blank" rel="noopener">КР Минздрава 2024</a> · <a href="https://www.who.int/teams/nutrition-and-food-safety/databases/vitamin-and-mineral-nutrition-information-system" target="_blank" rel="noopener">ВОЗ: йодный статус</a></span></div>
+      </details>
+      <details class="card d1"><summary><b>Витамин D (колекальциферол)</b><span class="dose">600 МЕ/сут (базовая)</span></summary>
+        <div class="body">
+          <span class="lab">Зачем</span><p>Кости, мышцы, иммунитет и нормальное течение беременности. Кормящие и беременные — в зоне риска дефицита даже при приёме комплексов.</p>
+          <span class="lab">Форма и приём</span><p>Колекальциферол (D3) в каплях или капсулах, с жирной пищей (так лучше усваивается). Базовая физиологическая потребность — 600 МЕ/сут (15 мкг); более высокие дозы назначают индивидуально. Учитывайте витамин D во всех принимаемых комплексах.</p>
+          <span class="lab">На что смотреть в анализах</span><p>25(OH)D: дефицит — менее 20 нг/мл, недостаточность — 20–30 нг/мл, цель — 30–60 нг/мл. При подтверждённом дефиците назначают лечебные (насыщающие) дозы по КР эндокринологов — не подбирайте их сами.</p>
+          <span class="ru-food">🇷🇺 <b>Российский контекст:</b> недостаток витамина D — у 51–72% обследованных; с ноября по март синтез в коже практически отсутствует. Поэтому добавка D3 актуальна почти всем круглый год, особенно осенью и зимой. Пищевые источники — сельдь, скумбрия, печень трески, яичный желток — помогают, но зимой их недостаточно.</span>
+          <span class="season-mini"><span class="smt">Сезонная шкала витамина D (средняя полоса РФ)</span>
+            <span class="smrow">
+              <span class="smc off"><span class="smn">Янв</span><span class="sms">нет</span></span><span class="smc off"><span class="smn">Фев</span><span class="sms">нет</span></span><span class="smc off"><span class="smn">Мар</span><span class="sms">мало</span></span><span class="smc low"><span class="smn">Апр</span><span class="sms">слабо</span></span><span class="smc on"><span class="smn">Май</span><span class="sms">работает</span></span><span class="smc on"><span class="smn">Июн</span><span class="sms">работает</span></span><span class="smc on"><span class="smn">Июл</span><span class="sms">работает</span></span><span class="smc on"><span class="smn">Авг</span><span class="sms">работает</span></span><span class="smc low"><span class="smn">Сен</span><span class="sms">слабеет</span></span><span class="smc off"><span class="smn">Окт</span><span class="sms">мало</span></span><span class="smc off"><span class="smn">Ноя</span><span class="sms">нет</span></span><span class="smc off"><span class="smn">Дек</span><span class="sms">нет</span></span>
+            </span>
+            <span class="smleg">
+              <span><i class="ln"></i> Май–август: солнце даёт витамин D — при достаточном пребывании на улице добавка часто не нужна</span>
+              <span><i class="lm"></i> Апрель / сентябрь: синтез слабый — поддержка препаратом D3</span>
+              <span><i class="lo"></i> Октябрь–март: синтеза практически нет — профилактический приём D3</span>
+            </span>
+            <span class="ru-food" style="margin-top:9px">Даже летом синтез снижают крем, одежда, нахождение в помещении, смуглая кожа и лишний вес — поэтому многим в РФ D3 показан круглый год. Точную дозу определяет врач по 25(OH)D (цель 30–60 нг/мл). На Севере «зелёное окно» короче, на юге длиннее.</span></span>
+          <span class="src"><a href="https://www.endocrincentr.ru/sites/default/files/specialists/science/clinic-recomendations/kr_deficit_vitamina_d_2021.pdf" target="_blank" rel="noopener">КР РАЭ «Дефицит витамина D»</a> · <a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8926136/" target="_blank" rel="noopener">Суплотова и соавт.</a></span></div>
+      </details>
+      <details class="card d1"><summary><b>Железо</b><span class="dose">по ОАК + ферритину</span></summary>
+        <div class="body">
+          <span class="lab">Зачем</span><p>Войти в беременность с нормальными запасами железа. Дефицит снижает работоспособность, усиливает усталость и выпадение волос, повышает риск анемии в беременности.</p>
+          <span class="lab">На что смотреть в анализах</span><p>Только гемоглобина недостаточно: ферритин <30 мкг/л говорит о дефиците железа даже при нормальном гемоглобине. Проверьте ОАК + ферритин, особенно если в прошлую беременность была анемия или в родах была большая кровопотеря.</p>
+          <span class="lab">Приём</span><p>Препараты железа — только при подтверждённом дефиците и в дозе, которую назначит врач; рутинно «для профилактики» здоровым не нужны. Лучше усваивается натощак или с витамином C, хуже — с чаем, кофе, кальцием.</p>
+          <span class="evi"><span class="tag">2023–2024</span><b>Внутривенное железо при тяжёлой анемии.</b> Если анемия выраженная, таблетки плохо переносятся или была большая кровопотеря в родах, врач может предложить в/в железо. Мета-анализ 15 РКИ (n≈2200): через 6 недель гемоглобин почти на 1 г/дл выше, чем при пероральном приёме, при хорошей переносимости. Это вариант по назначению врача, не для самолечения.</span>
+          <span class="src"><a href="https://obgyn.onlinelibrary.wiley.com/doi/full/10.1002/ijgo.70529" target="_blank" rel="noopener">FIGO 2025: анемия и профилактика ПРК</a> · <a href="https://journals.lww.com/greenjournal/fulltext/2023/06000/intravenous_iron_compared_with_oral_iron.5.aspx" target="_blank" rel="noopener">Obstet Gynecol 2023</a></span></div>
+      </details>
+      <details class="card d1"><summary><b>Кальций</b><span class="dose">≈1400 мг/сут с пищей</span></summary>
+        <div class="body">
+          <span class="lab">Зачем</span><p>Кости и зубы мамы; при ГВ потребность повышена. Основа — питание, а не таблетки.</p>
+          <span class="lab">Источники в еде</span><p>Молоко, кефир, творог, сыр, сардины с косточками, брокколи, кунжут, листовая зелень. Усвоению кальция помогает достаточный витамин D.</p>
+          <span class="lab">Когда нужны препараты</span><p>Препараты кальция рутинно не назначают. Их применяют по показаниям — например, в группе риска преэклампсии при низком потреблении кальция (по КР — около 1 г/сут).</p>
+          <span class="src"><a href="https://www.rospotrebnadzor.ru/" target="_blank" rel="noopener">МР 2.3.1.0253-21 (Роспотребнадзор)</a></span></div>
+      </details>
+      <details class="card d1"><summary><b>Омега-3 (ДГК)</b><span class="dose">рыба 2 р/нед · ≈200 мг ДГК</span></summary>
+        <div class="body">
+          <span class="lab">Зачем</span><p>ДГК участвует в развитии мозга и зрения ребёнка. Получать её лучше из еды.</p>
+          <span class="lab">Источники и приём</span><p>Жирная морская рыба (лосось, скумбрия, сельдь, сардина) 2 раза в неделю. Если рыбу не едите — добавку для беременных и кормящих обсудите с врачом. На упаковке смотрите количество именно ДГК (DHA), а не общий «рыбий жир».</p>
+          <span class="ru-food">🇷🇺 <b>Доступно в РФ:</b> атлантическая сельдь и скумбрия — недорогие и при этом богаты и ДГК, и витамином D; подойдут также сардина, форель, сёмга, печень трески.</span>
+          <span class="lab">Важная оговорка</span><p>КР РФ <b>не рекомендуют рутинный приём</b> препаратов омега-3 всем подряд — пользы для снижения акушерских осложнений в общей популяции не доказано. Это нутриент «из тарелки», а не обязательная таблетка.</p>
+          <span class="src"><a href="https://www.cochranelibrary.com/cdsr/doi/10.1002/14651858.CD003402.pub3/full" target="_blank" rel="noopener">Cochrane: омега-3 при беременности</a> · <a href="https://cr.minzdrav.gov.ru/" target="_blank" rel="noopener">КР Минздрава 2024</a></span></div>
+      </details>
+      <details class="card d1"><summary><b>Белок</b><span class="dose">+40 г (1–6 мес) / +30 г (7–12 мес)</span></summary>
+        <div class="body">
+          <span class="lab">Зачем</span><p>При ГВ это прибавка к базовой потребности женщины: +40 г/сут в первые 1–6 месяцев кормления и +30 г/сут в 7–12 месяцев. Нужен для восстановления и выработки молока.</p>
+          <span class="lab">Как</span><p>Добавляйте белковый продукт в каждый основной приём пищи: мясо, рыба, птица, яйца, творог, бобовые.</p>
+          <span class="src"><a href="https://www.rospotrebnadzor.ru/" target="_blank" rel="noopener">МР 2.3.1.0253-21</a></span></div>
+      </details>
+    </div>
+
+    <div class="sub" style="color:var(--c1)">Российский контекст — почему это особенно важно у нас</div>
+    <div class="ru ru1">
+      <div class="rt"><span class="badge">Россия</span>Климат, продукты и дефициты в наших широтах</div>
+      <div class="ritem"><span class="ic">D</span><div><b>Витамин D — почти поголовный дефицит.</b> Россия лежит севернее 45° с.ш.: солнца для синтеза витамина D в коже не хватает с октября по март. По регистровому исследованию НМИЦ эндокринологии дефицит и недостаточность — у <span class="num">~72%</span> взрослых (весной до 84%), а по данным «Инвитро» (1,1 млн анализов, 2023–2024) уровень ниже нормы — у <span class="num">51%</span> россиян. У беременных в центральных регионах дефицит — у <span class="num">~47%</span>. Вывод: профилактический приём D3 здесь оправдан почти всем, особенно при подготовке к беременности и ГВ.</div></div>
+      <div class="ritem"><span class="ic">I</span><div><b>Йод — вся территория РФ эндемична.</b> Фактическое потребление россиян — <span class="num">40–80 мкг/сут</span> при норме 150 мкг, а для беременных и кормящих — 220–290 мкг (Роспотребнадзор). Закона о всеобщем йодировании соли пока нет, поэтому «само не наберётся» — препарат калия йодида при планировании и ГВ нужен почти всегда.</div></div>
+      <div class="ritem"><span class="ic">Fe</span><div><b>Железо — анемия очень частая.</b> Анемия осложняет до <span class="num">25–50%</span> беременностей; латентный дефицит ещё шире. Если прошлая беременность шла с анемией — войти в новую без проверки ферритина рискованно.</div></div>
+      <div class="ritem"><span class="ic">ω3</span><div><b>Омега-3 — доступные местные источники.</b> Не нужна дорогая красная рыба: сельдь, скумбрия, горбуша, сардина и печень трески богаты ДГК и продаются недорого. Достаточно 2 раз в неделю.</div></div>
+      <span class="src">Источники: <a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8926136/" target="_blank" rel="noopener">Суплотова и соавт., Проблемы эндокринологии, 2021</a> · <a href="https://rg.ru/2024/04/17/reg-szfo/issledovanie-nehvatka-vitamina-d-obnaruzhena-u-51-rossiian.html" target="_blank" rel="noopener">Инвитро, 2023–2024</a> · <a href="https://www.endocrincentr.ru/news/enc-za-profilaktiku-yododeficitnyh-zabolevaniy-na-osnove-federalnogo-zakona" target="_blank" rel="noopener">НМИЦ эндокринологии: йододефицит</a></span>
+    </div>
+
+    <div class="sub" style="color:var(--c1)">Красные флаги по срокам после родов</div>
+    <p class="intro" style="margin-bottom:12px">Не ждите планового приёма, если появляются эти симптомы. Сроки — ориентир: «вы недавно родили» остаётся важной информацией для врача в течение всего года.</p>
+    <div class="flags">
+      <div class="fbox now"><div class="fhead"><b>Скорая (в любой срок)</b><span class="term">0–6 нед и позже</span></div>
+        <ul>
+          <li><b>Сильное кровотечение:</b> прокладка пропитывается за час, крупные сгустки.</li>
+          <li><b>Температура ≥38 °C</b> с ознобом, боль внизу живота, гнойные/зловонные выделения — возможен эндометрит.</li>
+          <li><b>Одышка в покое, боль за грудиной, частое сердцебиение, обморок.</b></li>
+          <li><b>Боль, отёк, покраснение и жар в одной ноге</b> — возможен тромбоз.</li>
+          <li><b>Сильная головная боль, не проходящая или нарастающая, нарушения зрения</b> (мушки, пелена) — риск послеродовой преэклампсии.</li>
+        </ul>
+        <span class="act">→ Скорая 103 / 112 или ближайшее приёмное отделение.</span></div>
+      <div class="fbox early"><div class="fhead"><b>Раннее восстановление</b><span class="term">первые 6 недель</span></div>
+        <ul>
+          <li>Выделения (лохии) усилились, стали ярко-красными или вновь появились после того, как уже посветлели.</li>
+          <li>Болезненное уплотнение и покраснение груди + температура — возможен мастит (ГВ при этом обычно продолжают, но нужен врач).</li>
+          <li>Боль, выделения или расхождение шва (после кесарева или разрыва).</li>
+        </ul>
+        <span class="act">→ Срочный приём акушера-гинеколога.</span></div>
+      <div class="fbox late"><div class="fhead"><b>Отсроченные осложнения</b><span class="term">6 недель – 1 год</span></div>
+        <ul>
+          <li>Сохраняются сильная слабость, головокружение, одышка при нагрузке, выпадение волос — проверить ОАК + ферритин и щитовидную железу.</li>
+          <li>Кровянистые выделения не прекращаются спустя 6–8 недель.</li>
+          <li>Повышенное давление, отёки, головные боли — преэклампсия возможна и в первые недели после родов.</li>
+        </ul>
+        <span class="act">→ Плановый приём; при давлении и зрении — срочно.</span></div>
+      <div class="fbox mind"><div class="fhead"><b>Эмоциональное состояние</b><span class="term">первый год</span></div>
+        <ul>
+          <li>Подавленность, тревога, плаксивость, чувство вины или отчуждённости от ребёнка, не проходящие дольше 2 недель — признаки послеродовой депрессии.</li>
+          <li><b>Мысли о причинении вреда себе или ребёнку — обращение немедленно.</b></li>
+        </ul>
+        <span class="act">→ Врач или психолог; при мыслях о вреде — скорая/кризисная линия немедленно.</span></div>
+    </div>
+
+    <div class="note"><b>Прегравидарная подготовка при ГВ.</b> ВОЗ поддерживает ГВ до 2 лет и дольше; планирование беременности само по себе не требует завершать кормление. Если беременность наступила на фоне ГВ — решение о продолжении кормления принимается вместе с врачом, с учётом самочувствия и срока.</div>
+    <div class="flag"><b>Интервал между беременностями.</b> ВОЗ рекомендует не менее 24 месяцев между беременностями (ACOG — не менее 18 мес после родов). Слишком короткий интервал повышает риск преждевременных родов, низкого веса при рождении и анемии у мамы.</div>
+  </section>
+
+  <!-- ===== РАЗДЕЛ 2 ===== -->
+  <section class="scenario" id="s2">
+    <span class="s-tag" style="background:var(--c2)">Раздел 2</span>
+    <h2 style="color:var(--c2)">Кормлю грудью · Беременность пока не планирую</h2>
+    <p class="intro">ГВ повышает потребность в энергии, белке, йоде, витамине D, кальции и ДГК. При этом овуляция может восстановиться <b>ещё до первой менструации</b> — поэтому контрацепцию выбирают заранее и не полагаются только на кормление. Цель этого этапа — поддержать себя и лактацию и не допустить незапланированной беременности.</p>
+
+    <div class="sub" style="color:var(--c2)">Что делать — 4 шага</div>
+    <div class="steps f2">
+      <div class="stp"><div class="num">1</div><div><div class="ttl">Наладить питание без строгих диет</div>
+        <p>Регулярные приёмы пищи, в каждом — источник белка, плюс овощи, фрукты и продукты с кальцием. Пить по жажде. Жёсткие диеты и резкое снижение калорий при ГВ не нужны и могут снизить выработку молока.</p></div></div>
+      <div class="stp"><div class="num">2</div><div><div class="ttl">Принимать базовые нутриенты при ГВ</div>
+        <p>Ежедневная база: йод и витамин D; кальций и ДГК — преимущественно из питания. Если уже пьёте комплекс для кормящих, проверьте, что в нём есть йод и витамин D, чтобы не дублировать дозы.</p></div></div>
+      <div class="stp"><div class="num">3</div><div><div class="ttl">Контролировать самочувствие по симптомам</div>
+        <p>При слабости, головокружении, одышке, выраженном выпадении волос — сдать ОАК + ферритин. Это частые признаки скрытого дефицита железа после родов.</p></div></div>
+      <div class="stp"><div class="num">4</div><div><div class="ttl">Выбрать контрацепцию, совместимую с ГВ</div>
+        <p>Не полагайтесь только на кормление. Обсудите с врачом подходящий метод (есть варианты, безопасные при ГВ) и начните его до возобновления половой жизни.</p></div></div>
+    </div>
+
+    <div class="sub" style="color:var(--c2)">Микронутриенты и защита от незапланированной беременности</div>
+    <div class="grid">
+      <details class="card d2"><summary><b>Фолаты (при лактации)</b><span class="dose">500 мкг/сут с учётом пищи</span></summary>
+        <div class="body">
+          <span class="lab">Зачем</span><p>Общая физиологическая потребность в фолатах при ГВ — 500 мкг/сут (с учётом пищи и добавок), а не обязательная доза препарата. Источники: зелёные овощи, бобовые, цельнозерновые, обогащённые продукты.</p>
+          <span class="lab">Приём</span><p>Необходимость отдельной добавки определяет врач с учётом рациона и принимаемых комплексов.</p>
+          <span class="src"><a href="https://www.rospotrebnadzor.ru/" target="_blank" rel="noopener">МР 2.3.1.0253-21</a></span></div>
+      </details>
+      <details class="card d2"><summary><b>Холин</b><span class="dose">≈550 мг/сут при ГВ</span></summary>
+        <div class="body">
+          <span class="lab">Зачем</span><p>При ГВ потребность в холине повышена — он переходит в грудное молоко и нужен для развития мозга и нервной системы малыша.</p>
+          <span class="lab">Источники</span><p>Яйца, печень, мясо, рыба, бобовые, брокколи — доступные продукты; отдельная добавка обычно не требуется при разнообразном питании.</p>
+          <span class="evi"><span class="tag">Новые данные</span><b>Что говорят исследования.</b> Обзоры 2023–2025 отмечают, что большинство кормящих недополучают холин; это «нутриент из тарелки» с пока неоднозначными данными по добавкам.</span>
+          <span class="src"><a href="https://www.mdpi.com/2072-6643/17/5/886" target="_blank" rel="noopener">Nutrients 2025</a></span></div>
+      </details>
+      <details class="card d2"><summary><b>Йод</b><span class="dose">290 мкг/сут при ГВ</span></summary>
+        <div class="body">
+          <span class="lab">Зачем</span><p>Для щитовидной железы мамы и нервной системы ребёнка. Часть йода передаётся малышу с грудным молоком, поэтому при ГВ потребность выше — около 290 мкг/сут (с учётом пищи и добавок).</p>
+          <span class="lab">Источники и приём</span><p>Йодированная соль и рыба в рационе; препарат йода — ежедневно, по согласованию с врачом (часто в составе комплекса для кормящих).</p>
+          <span class="lab">Осторожно</span><p>При болезнях щитовидной железы препараты йода принимайте только после консультации эндокринолога.</p>
+          <span class="src"><a href="https://www.who.int/health-topics/breastfeeding" target="_blank" rel="noopener">ВОЗ: грудное вскармливание</a></span></div>
+      </details>
+      <details class="card d2"><summary><b>Витамин D</b><span class="dose">600 МЕ/сут (базовая)</span></summary>
+        <div class="body">
+          <span class="lab">Зачем</span><p>Кости, мышцы, иммунитет и восстановление после родов.</p>
+          <span class="lab">Форма и приём</span><p>Колекальциферол (D3), с жирной пищей, ежедневно. Базовая потребность кормящей — 600 МЕ/сут (15 мкг); более высокие дозы применяются индивидуально. Учитывайте витамин D во всех комплексах.</p>
+          <span class="lab">Важно про ребёнка</span><p>Витамин D, который принимает мама, <b>не заменяет</b> витамин D для ребёнка, если его назначил педиатр (грудного молока для этого недостаточно).</p>
+          <span class="season-mini"><span class="smt">Сезонная шкала витамина D (средняя полоса РФ)</span>
+            <span class="smrow">
+              <span class="smc off"><span class="smn">Янв</span><span class="sms">нет</span></span><span class="smc off"><span class="smn">Фев</span><span class="sms">нет</span></span><span class="smc off"><span class="smn">Мар</span><span class="sms">мало</span></span><span class="smc low"><span class="smn">Апр</span><span class="sms">слабо</span></span><span class="smc on"><span class="smn">Май</span><span class="sms">работает</span></span><span class="smc on"><span class="smn">Июн</span><span class="sms">работает</span></span><span class="smc on"><span class="smn">Июл</span><span class="sms">работает</span></span><span class="smc on"><span class="smn">Авг</span><span class="sms">работает</span></span><span class="smc low"><span class="smn">Сен</span><span class="sms">слабеет</span></span><span class="smc off"><span class="smn">Окт</span><span class="sms">мало</span></span><span class="smc off"><span class="smn">Ноя</span><span class="sms">нет</span></span><span class="smc off"><span class="smn">Дек</span><span class="sms">нет</span></span>
+            </span>
+            <span class="smleg">
+              <span><i class="ln"></i> Май–август: солнце даёт витамин D — при достаточном пребывании на улице добавка часто не нужна</span>
+              <span><i class="lm"></i> Апрель / сентябрь: синтез слабый — поддержка препаратом D3</span>
+              <span><i class="lo"></i> Октябрь–март: синтеза практически нет — профилактический приём D3</span>
+            </span>
+            <span class="ru-food" style="margin-top:9px">Даже летом синтез снижают крем, одежда, нахождение в помещении, смуглая кожа и лишний вес — поэтому многим в РФ D3 показан круглый год. Точную дозу определяет врач по 25(OH)D (цель 30–60 нг/мл). На Севере «зелёное окно» короче, на юге длиннее.</span></span>
+          <span class="src"><a href="https://www.endocrincentr.ru/sites/default/files/specialists/science/clinic-recomendations/kr_deficit_vitamina_d_2021.pdf" target="_blank" rel="noopener">КР РАЭ по витамину D</a></span></div>
+      </details>
+      <details class="card d2"><summary><b>Кальций</b><span class="dose">≈1400 мг/сут с пищей</span></summary>
+        <div class="body">
+          <span class="lab">Зачем</span><p>Кости и зубы; при ГВ потребность повышена.</p>
+          <span class="lab">Источники</span><p>Молоко, кефир, творог, сыр, сардины с косточками, брокколи, кунжут. Распределяйте порции в течение дня — так кальций усваивается лучше.</p>
+          <span class="src"><a href="https://www.rospotrebnadzor.ru/" target="_blank" rel="noopener">МР 2.3.1.0253-21</a></span></div>
+      </details>
+      <details class="card d2"><summary><b>Железо</b><span class="dose">ОАК + ферритин</span></summary>
+        <div class="body">
+          <span class="lab">Зачем</span><p>Хорошее самочувствие и уровень энергии. После родов запасы часто снижены.</p>
+          <span class="lab">На что смотреть</span><p>Ферритин <30 мкг/л — признак дефицита. Поводы проверить: слабость, головокружение, выпадение волос, одышка при нагрузке.</p>
+          <span class="lab">Приём</span><p>Препараты — по назначению врача при подтверждённом дефиците; лучше натощак или с витамином C.</p>
+          <span class="evi"><span class="tag">2023–2024</span><b>Внутривенное железо.</b> При выраженной послеродовой анемии, плохой переносимости таблеток или кровопотере в родах в/в железо восстанавливает гемоглобин быстрее (мета-анализ 15 РКИ: +≈1 г/дл к 6-й неделе) и улучшает самочувствие. Обсуждается с врачом.</span>
+          <span class="src"><a href="https://obgyn.onlinelibrary.wiley.com/doi/full/10.1002/ijgo.70529" target="_blank" rel="noopener">FIGO 2025: анемия</a> · <a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10856024/" target="_blank" rel="noopener">J Clin Med 2024 (РКИ)</a></span></div>
+      </details>
+      <details class="card d2"><summary><b>Омега-3 (ДГК)</b><span class="dose">рыба 2 р/нед</span></summary>
+        <div class="body">
+          <span class="lab">Зачем</span><p>ДГК важна для мозга и зрения ребёнка; передаётся с молоком.</p>
+          <span class="lab">Источники</span><p>Жирная морская рыба 2 раза в неделю. Если рыбу не едите — добавку для кормящих обсудите с врачом; смотрите содержание именно ДГК.</p>
+          <span class="evi"><span class="tag">Новые данные</span><b>Омега-3 и настроение.</b> Мета-анализы перинатальной депрессии показывают умеренный положительный эффект омега-3 при лёгкой и умеренной депрессии — но только у формул с высокой долей EPA (EPA:DHA ≥1.5). Это <b>дополнение</b>, а не замена лечения: при стойко сниженном настроении нужен врач.</span>
+          <span class="src"><a href="https://www.nature.com/articles/s41398-020-00886-3" target="_blank" rel="noopener">Translational Psychiatry (мета-анализ)</a> · <a href="https://www.cochranelibrary.com/cdsr/doi/10.1002/14651858.CD003402.pub3/full" target="_blank" rel="noopener">Cochrane</a></span></div>
+      </details>
+      <details class="card d2"><summary><b>Белок</b><span class="dose">+40 г (1–6 мес) / +30 г (7–12 мес)</span></summary>
+        <div class="body">
+          <span class="lab">Зачем</span><p>При ГВ это прибавка к базовой потребности: +40 г/сут в первые 1–6 месяцев и +30 г/сут в 7–12 месяцев кормления.</p>
+          <span class="lab">Как</span><p>Добавляйте белковый продукт в каждый основной приём пищи: мясо, рыба, птица, яйца, творог, бобовые.</p>
+          <span class="src"><a href="https://www.rospotrebnadzor.ru/" target="_blank" rel="noopener">МР 2.3.1.0253-21</a></span></div>
+      </details>
+      <details class="card d2"><summary><b>Контрацепция при ГВ</b><span class="dose">не только лактация</span></summary>
+        <div class="body">
+          <span class="lab">Зачем</span><p>ГВ не гарантирует защиту от беременности — овуляция может вернуться до первой менструации.</p>
+          <span class="lab">Метод лактационной аменореи (ЛАМ)</span><p>Работает только при одновременном соблюдении трёх условий: ребёнку меньше 6 месяцев, исключительно грудное вскармливание (без докорма) и отсутствие менструаций. При нарушении любого условия — нужен другой метод.</p>
+          <span class="lab">Что делать</span><p>Обсудите с врачом метод, совместимый с ГВ, и начните его заранее. Подбор индивидуален и зависит от срока после родов.</p>
+          <span class="src"><a href="https://www.who.int/publications/i/item/9789241549158" target="_blank" rel="noopener">ВОЗ: критерии приемлемости контрацепции (MEC)</a></span></div>
+      </details>
+    </div>
+
+    <div class="sub" style="color:var(--c2)">Российский контекст — почему это особенно важно у нас</div>
+    <div class="ru ru2">
+      <div class="rt"><span class="badge">Россия</span>Климат, продукты и дефициты при ГВ</div>
+      <div class="ritem"><span class="ic">D</span><div><b>Витамин D через молоко не покрывается.</b> В наших широтах дефицит у половины взрослых и почти у половины беременных; грудного молока для обеспечения ребёнка витамином D недостаточно, поэтому педиатр назначает D3 малышу отдельно — а маме нужна своя профилактическая доза.</div></div>
+      <div class="ritem"><span class="ic">I</span><div><b>Йода при ГВ нужно больше всего — 220–290 мкг.</b> На фоне эндемичного по йоду питания (40–80 мкг) и передачи части йода в молоко одной йодированной соли мало. Препарат йода — по согласованию с врачом.</div></div>
+      <div class="ritem"><span class="ic">Ca</span><div><b>Кальций — из доступных продуктов.</b> Кефир, творог, сыр, сардины с косточками — привычная и недорогая база. Препараты обычно не нужны.</div></div>
+      <div class="ritem"><span class="ic">ω3</span><div><b>Омега-3 — местная жирная рыба.</b> Сельдь, скумбрия, горбуша, сардина 2 раза в неделю закрывают потребность в ДГК без дорогих добавок.</div></div>
+      <span class="src">Источники: <a href="https://rg.ru/2024/04/17/reg-szfo/issledovanie-nehvatka-vitamina-d-obnaruzhena-u-51-rossiian.html" target="_blank" rel="noopener">Инвитро, 2023–2024</a> · <a href="https://77.rospotrebnadzor.ru/index.php/press-centr/186-press-centr/11254-o-profilaktike-jododefitsita" target="_blank" rel="noopener">Роспотребнадзор: норма йода 220–290 мкг при ГВ</a></span>
+    </div>
+
+    <div class="sub" style="color:var(--c2)">Красные флаги по срокам после родов</div>
+    <p class="intro" style="margin-bottom:12px">Сроки — ориентир. Всегда сообщайте врачу, что родили в течение последнего года: это меняет тактику.</p>
+    <div class="flags">
+      <div class="fbox now"><div class="fhead"><b>Скорая (в любой срок)</b><span class="term">0–6 нед и позже</span></div>
+        <ul>
+          <li><b>Сильное кровотечение:</b> прокладка пропитывается за час, крупные сгустки.</li>
+          <li><b>Температура ≥38 °C</b> с ознобом, боль внизу живота, зловонные выделения — эндометрит.</li>
+          <li><b>Одышка в покое, боль за грудиной, частое сердцебиение, обморок.</b></li>
+          <li><b>Боль, отёк, покраснение одной ноги</b> — возможен тромбоз.</li>
+          <li><b>Резкая или нарастающая головная боль, нарушения зрения, сильные отёки</b> — риск послеродовой преэклампсии (до 6 недель).</li>
+        </ul>
+        <span class="act">→ Скорая 103 / 112 или приёмное отделение.</span></div>
+      <div class="fbox early"><div class="fhead"><b>Раннее восстановление</b><span class="term">первые 6 недель</span></div>
+        <ul>
+          <li>Лохии усилились, стали ярко-красными или появились снова после посветления.</li>
+          <li>Болезненное покраснение и уплотнение груди + температура — мастит (кормление обычно продолжают, но нужен врач).</li>
+          <li>Боль или выделения из шва.</li>
+        </ul>
+        <span class="act">→ Срочный приём акушера-гинеколога.</span></div>
+      <div class="fbox late"><div class="fhead"><b>Отсроченные осложнения</b><span class="term">6 недель – 1 год</span></div>
+        <ul>
+          <li>Сохраняются слабость, головокружение, одышка при нагрузке, выпадение волос — ОАК + ферритин, проверить щитовидную железу.</li>
+          <li>Выделения не прекращаются спустя 6–8 недель.</li>
+        </ul>
+        <span class="act">→ Плановый приём, сдать анализы.</span></div>
+      <div class="fbox mind"><div class="fhead"><b>Эмоциональное состояние</b><span class="term">первый год</span></div>
+        <ul>
+          <li>Подавленность, тревога, чувство вины или отчуждённости от ребёнка дольше 2 недель — послеродовая депрессия.</li>
+          <li><b>Мысли о вреде себе или ребёнку — обращение немедленно.</b></li>
+        </ul>
+        <span class="act">→ Врач или психолог; при мыслях о вреде — скорая/кризисная линия немедленно.</span></div>
+    </div>
+  </section>
+
+  <!-- ===== РАЗДЕЛ 3 ===== -->
+  <section class="scenario" id="s3">
+    <span class="s-tag" style="background:var(--c3)">Раздел 3</span>
+    <h2 style="color:var(--c3)">Грудью не кормлю · Планирую следующую беременность</h2>
+    <p class="intro">Планирование лучше начинать заранее. Нервная трубка ребёнка формируется очень рано, поэтому фолиевую кислоту и йод начинают и дефициты корректируют <b>ещё до зачатия</b>. Поскольку ГВ нет, акцент смещается на образ жизни, отказ от алкоголя и нормализацию веса.</p>
+
+    <div class="sub" style="color:var(--c3)">Начать минимум за 2–3 месяца до зачатия — 4 шага</div>
+    <div class="steps f3">
+      <div class="stp"><div class="num">1</div><div><div class="ttl">Консультация и сбор анамнеза<span class="when">шаг 1</span></div>
+        <p>Обсудите с врачом прошлые беременности, роды и хронические заболевания. Если предыдущие роды были путём кесарева сечения или с осложнениями — обязательно отдельно проконсультируйтесь по интервалу и тактике.</p></div></div>
+      <div class="stp"><div class="num">2</div><div><div class="ttl">Обследование<span class="when">шаг 2</span></div>
+        <p>Обычно проверяют: ОАК и ферритин (запасы железа), щитовидную железу (ТТГ), витамин D (25(OH)D) и сахар крови. По результатам врач решает, что нужно скорректировать до зачатия.</p></div></div>
+      <div class="stp"><div class="num">3</div><div><div class="ttl">Начать фолиевую кислоту и йод<span class="when">шаг 3</span></div>
+        <p>Ежедневно за 2–3 мес до зачатия: фолиевая кислота 400–800 мкг и калия йодид 200 мкг. Приём не зависит от анализов — это базовая профилактика.</p></div></div>
+      <div class="stp"><div class="num">4</div><div><div class="ttl">Образ жизни<span class="when">шаг 4</span></div>
+        <p>Полный отказ от алкоголя и курения, налаженный сон, умеренная физическая активность (ходьба, плавание — около 150 минут в неделю). Резкие диеты не нужны; цель — постепенная нормализация веса.</p></div></div>
+    </div>
+
+    <div class="sub" style="color:var(--c3)">Что принимать и на что обратить внимание</div>
+    <div class="grid">
+      <details class="card d3"><summary><b>Фолиевая кислота</b><span class="dose">400–800 мкг/сут</span></summary>
+        <div class="body">
+          <span class="lab">Зачем</span><p>Защита от дефектов нервной трубки. Критично именно на момент зачатия и в первые недели.</p>
+          <span class="lab">Приём</span><p>Внутрь, ежедневно, за 2–3 мес до зачатия и первые 12 недель беременности. Как монопрепарат или в комплексе для планирующих.</p>
+          <span class="lab">Доза по факторам риска</span><p>При диабете, ожирении, приёме противосудорожных или дефекте нервной трубки в анамнезе доза выше — по назначению врача.</p>
+          <span class="src"><a href="https://cr.minzdrav.gov.ru/" target="_blank" rel="noopener">КР Минздрава 2024</a> · <a href="https://www.cochranelibrary.com/cdsr/doi/10.1002/14651858.CD007950.pub3/full" target="_blank" rel="noopener">Cochrane</a></span></div>
+      </details>
+      <details class="card d3"><summary><b>Холин</b><span class="dose">≈450 мг/сут</span></summary>
+        <div class="body">
+          <span class="lab">Зачем</span><p>Партнёр фолиевой кислоты в одноуглеродном обмене; важен для формирования мозга и нервной системы ребёнка. Дефицит потребления распространён.</p>
+          <span class="lab">Источники</span><p>Яичный желток, печень, мясо, рыба, бобовые, брокколи. Включите эти продукты в рацион ещё на этапе планирования.</p>
+          <span class="evi"><span class="tag">Новые данные</span><b>Что говорят исследования.</b> Обзоры 2023–2025: потребление холина чаще ниже нормы уже до зачатия. Эффект добавок на интеллект ребёнка в РКИ пока неоднозначен — приоритет питанию.</span>
+          <span class="src"><a href="https://journals.viamedica.pl/ginekologia_polska/article/view/105802" target="_blank" rel="noopener">Активные фолаты и холин, Ginekologia Polska 2023</a></span></div>
+      </details>
+      <details class="card d3"><summary><b>Йод (калия йодид)</b><span class="dose">200 мкг/сут</span></summary>
+        <div class="body">
+          <span class="lab">Зачем</span><p>Развитие мозга ребёнка и работа щитовидной железы мамы.</p>
+          <span class="lab">Приём</span><p>Препарат калия йодида ежедневно. При планировании йодированной соли часто недостаточно — обсудите препарат с врачом.</p>
+          <span class="lab">Осторожно</span><p>При заболеваниях щитовидной железы — только после консультации эндокринолога.</p>
+          <span class="src"><a href="https://cr.minzdrav.gov.ru/" target="_blank" rel="noopener">КР Минздрава 2024</a></span></div>
+      </details>
+      <details class="card d3"><summary><b>Витамин D</b><span class="dose">600 МЕ/сут (базовая)</span></summary>
+        <div class="body">
+          <span class="lab">Зачем</span><p>Кости, иммунитет, нормальное течение будущей беременности.</p>
+          <span class="lab">Форма и приём</span><p>Базовая потребность взрослой женщины — 600 МЕ/сут (15 мкг); более высокую дозу назначают индивидуально. Колекальциферол с жирной пищей, ежедневно.</p>
+          <span class="lab">На что смотреть</span><p>25(OH)D: дефицит <20 нг/мл, недостаточность 20–30, цель 30–60. При дефиците или лишнем весе доза может быть выше — по анализу и назначению врача.</p>
+          <span class="season-mini"><span class="smt">Сезонная шкала витамина D (средняя полоса РФ)</span>
+            <span class="smrow">
+              <span class="smc off"><span class="smn">Янв</span><span class="sms">нет</span></span><span class="smc off"><span class="smn">Фев</span><span class="sms">нет</span></span><span class="smc off"><span class="smn">Мар</span><span class="sms">мало</span></span><span class="smc low"><span class="smn">Апр</span><span class="sms">слабо</span></span><span class="smc on"><span class="smn">Май</span><span class="sms">работает</span></span><span class="smc on"><span class="smn">Июн</span><span class="sms">работает</span></span><span class="smc on"><span class="smn">Июл</span><span class="sms">работает</span></span><span class="smc on"><span class="smn">Авг</span><span class="sms">работает</span></span><span class="smc low"><span class="smn">Сен</span><span class="sms">слабеет</span></span><span class="smc off"><span class="smn">Окт</span><span class="sms">мало</span></span><span class="smc off"><span class="smn">Ноя</span><span class="sms">нет</span></span><span class="smc off"><span class="smn">Дек</span><span class="sms">нет</span></span>
+            </span>
+            <span class="smleg">
+              <span><i class="ln"></i> Май–август: солнце даёт витамин D — при достаточном пребывании на улице добавка часто не нужна</span>
+              <span><i class="lm"></i> Апрель / сентябрь: синтез слабый — поддержка препаратом D3</span>
+              <span><i class="lo"></i> Октябрь–март: синтеза практически нет — профилактический приём D3</span>
+            </span>
+            <span class="ru-food" style="margin-top:9px">Даже летом синтез снижают крем, одежда, нахождение в помещении, смуглая кожа и лишний вес — поэтому многим в РФ D3 показан круглый год. Точную дозу определяет врач по 25(OH)D (цель 30–60 нг/мл). На Севере «зелёное окно» короче, на юге длиннее.</span></span>
+          <span class="src"><a href="https://www.endocrincentr.ru/sites/default/files/specialists/science/clinic-recomendations/kr_deficit_vitamina_d_2021.pdf" target="_blank" rel="noopener">КР РАЭ по витамину D</a></span></div>
+      </details>
+      <details class="card d3"><summary><b>Железо</b><span class="dose">ОАК + ферритин</span></summary>
+        <div class="body">
+          <span class="lab">Зачем</span><p>Войти в беременность с нормальными запасами железа снижает риск анемии.</p>
+          <span class="lab">На что смотреть</span><p>Гемоглобин + ферритин (дефицит <30 мкг/л). Проверьте, особенно если были анемия, обильные менструации или сильная усталость.</p>
+          <span class="lab">Приём</span><p>Препараты — только при подтверждённом дефиците, по назначению врача.</p>
+          <span class="evi"><span class="tag">2023–2024</span><b>Если анемия не корректируется таблетками.</b> При плохой переносимости или недостаточном эффекте перорального железа существует в/в форма — по мета-анализам она быстрее поднимает гемоглобин и ферритин. Обсуждается с врачом до планирования.</span>
+          <span class="src"><a href="https://obgyn.onlinelibrary.wiley.com/doi/full/10.1002/ijgo.70529" target="_blank" rel="noopener">FIGO 2025</a> · <a href="https://www.sciencedirect.com/science/article/abs/pii/S0002937818322269" target="_blank" rel="noopener">Мета-анализ: в/в vs пероральное железо</a></span></div>
+      </details>
+      <details class="card d3"><summary><b>Алкоголь</b><span class="dose">исключить полностью</span></summary>
+        <div class="body">
+          <span class="lab">Зачем</span><p>Безопасной дозы алкоголя при планировании и в беременности нет — алкоголь связан с риском нарушений развития плода.</p>
+          <span class="lab">Что делать</span><p>Отказаться заранее, ещё на этапе подготовки, а не «когда узнаю о беременности».</p>
+          <span class="src"><a href="https://obgyn.onlinelibrary.wiley.com/doi/10.1002/ijgo.15446" target="_blank" rel="noopener">FIGO Preconception Checklist 2024</a></span></div>
+      </details>
+      <details class="card d3"><summary><b>Образ жизни</b><span class="dose">вес · сон · движение</span></summary>
+        <div class="body">
+          <span class="lab">Зачем</span><p>Нормализация веса, сна и активности до зачатия улучшает исходы беременности (FIGO).</p>
+          <span class="lab">Как</span><p>Отказ от курения; сон 7–9 часов; умеренная активность — ходьба, плавание, около 150 минут в неделю. Без резких диет: цель — устойчивые привычки, а не быстрый результат.</p>
+          <span class="src"><a href="https://obgyn.onlinelibrary.wiley.com/doi/10.1002/ijgo.15446" target="_blank" rel="noopener">FIGO Preconception Checklist</a> · <a href="https://www.thelancet.com/series/preconception-health" target="_blank" rel="noopener">Lancet: Preconception Health</a></span></div>
+      </details>
+    </div>
+
+    <div class="sub" style="color:var(--c3)">Российский контекст — почему это особенно важно у нас</div>
+    <div class="ru ru3">
+      <div class="rt"><span class="badge">Россия</span>Климат, продукты и дефициты при планировании</div>
+      <div class="ritem"><span class="ic">D</span><div><b>До зачатия стоит сдать 25(OH)D.</b> В наших широтах дефицит у ~72% взрослых, а у молодых женщин 18–25 лет — один из самых высоких. Войти в беременность с нормальным витамином D — реально достижимая цель, если начать заранее.</div></div>
+      <div class="ritem"><span class="ic">I</span><div><b>Йод — на всей территории РФ.</b> Потребление 40–80 мкг против нормы 150 мкг; йодированной соли при планировании недостаточно. Препарат калия йодида 200 мкг — стандарт прегравидарной подготовки.</div></div>
+      <div class="ritem"><span class="ic">Fe</span><div><b>Скрининг железа до беременности.</b> Анемия осложняет 25–50% беременностей; всем менструирующим женщинам, готовящимся к зачатию, рекомендован скрининг (ОАК + ферритин). Особенно при обильных менструациях.</div></div>
+      <div class="ritem"><span class="ic">ω3</span><div><b>Рыба вместо добавок.</b> Сельдь, скумбрия, горбуша, сардина — доступная местная база ДГК; БАД нужен только если рыбы в рационе нет.</div></div>
+      <span class="src">Источники: <a href="https://pdfs.semanticscholar.org/4f8c/147e8a6d950ad590a675d01474a0751acdb1.pdf" target="_blank" rel="noopener">Российское многоцентровое исследование вит. D</a> · <a href="https://www.lvrach.ru/partners/sorbifer/15439149" target="_blank" rel="noopener">Скрининг ЖДА перед беременностью</a></span>
+    </div>
+
+    <div class="sub" style="color:var(--c3)">Красные флаги — решить до планирования</div>
+    <p class="intro" style="margin-bottom:12px">Часть симптомов после прошлых родов нужно устранить <b>до</b> новой беременности. Сообщайте врачу, что рожали в течение последнего года.</p>
+    <div class="flags">
+      <div class="fbox now"><div class="fhead"><b>Скорая (в любой срок)</b><span class="term">0–6 нед и позже</span></div>
+        <ul>
+          <li><b>Сильное кровотечение</b> или возобновившееся ярко-красное кровотечение.</li>
+          <li><b>Температура ≥38 °C</b> с ознобом, боль внизу живота, зловонные выделения — эндометрит.</li>
+          <li><b>Одышка в покое, боль за грудиной, обморок; боль и отёк одной ноги</b> — тромбоз.</li>
+          <li><b>Резкая головная боль, нарушения зрения, сильные отёки</b> — послеродовая преэклампсия (до 6 недель).</li>
+        </ul>
+        <span class="act">→ Скорая 103 / 112 или приёмное отделение.</span></div>
+      <div class="fbox late"><div class="fhead"><b>Устранить до зачатия</b><span class="term">этап планирования</span></div>
+        <ul>
+          <li>Анемия / низкий ферритин — восполнить запасы железа заранее.</li>
+          <li>Нелеченый дефицит витамина D, нарушения щитовидной железы, высокий сахар — скорректировать до беременности.</li>
+          <li>Неконтролируемое давление — стабилизировать с врачом, это влияет на сроки планирования.</li>
+          <li>После кесарева или осложнений в прошлых родах — оценка рубца и интервала с акушером-гинекологом.</li>
+        </ul>
+        <span class="act">→ Плановый приём до отмены контрацепции.</span></div>
+      <div class="fbox mind"><div class="fhead"><b>Эмоциональное состояние</b><span class="term">первый год</span></div>
+        <ul>
+          <li>Подавленность, тревога, чувство вины дольше 2 недель — послеродовая депрессия; стоит пролечить до новой беременности.</li>
+          <li><b>Мысли о вреде себе или ребёнку — обращение немедленно.</b></li>
+        </ul>
+        <span class="act">→ Врач или психолог; при мыслях о вреде — скорая/кризисная линия немедленно.</span></div>
+    </div>
+
+    <div class="note"><b>Подготовка к беременности.</b> На приёме обсуждают прошлые беременности, роды и хронические заболевания. Стандартный минимум обследования: ОАК, ферритин, щитовидная железа, витамин D и сахар крови.</div>
+    <div class="flag"><b>Интервал между родами.</b> Следующую беременность лучше планировать после восстановления организма (ВОЗ — около 24 месяцев). После кесарева сечения или осложнений в прошлых родах обязательно проконсультируйтесь с акушером-гинекологом по срокам.</div>
+  </section>
+
+  <!-- ===== РАЗДЕЛ 4 ===== -->
+  <section class="scenario" id="s4">
+    <span class="s-tag" style="background:var(--c4)">Раздел 4</span>
+    <h2 style="color:var(--c4)">Грудью не кормлю · Беременность пока не планирую</h2>
+    <p class="intro">После родов организму нужно время — обычно 12–24 месяца — чтобы восстановить запасы железа, витамина D, йода, белка и силы. Задача этапа: закрыть дефициты, поддержать восстановление питанием и выбрать удобную контрацепцию, потому что беременность возможна <b>ещё до первой менструации</b>.</p>
+
+    <div class="sub" style="color:var(--c4)">Восстановление — 4 шага</div>
+    <div class="steps f4">
+      <div class="stp"><div class="num">1</div><div><div class="ttl">Питание по принципу тарелки</div>
+        <p>Половина тарелки — овощи, четверть — белок (мясо, рыба, птица, яйца, творог, бобовые), четверть — крупы. В каждый основной приём добавляйте белковый продукт. Пейте по жажде, больше двигайтесь и гуляйте. Строгая диета не нужна.</p></div></div>
+      <div class="stp"><div class="num">2</div><div><div class="ttl">Анализы по симптомам</div>
+        <p>При слабости, головокружении, одышке, выпадении волос или сильной усталости — ОАК + ферритин. После кесарева сечения или кровопотери в родах проверить запасы железа особенно важно.</p></div></div>
+      <div class="stp"><div class="num">3</div><div><div class="ttl">Базовые нутриенты</div>
+        <p>Ежедневно: витамин D и йод; омега-3 — из рыбы; белок — в каждый приём пищи. Это поддерживает восстановление мышц, кожи, волос и иммунитета.</p></div></div>
+      <div class="stp"><div class="num">4</div><div><div class="ttl">Контрацепция до возобновления половой жизни</div>
+        <p>Выберите с врачом подходящий и безопасный метод заранее — не дожидаясь первой менструации, так как овуляция может произойти раньше.</p></div></div>
+    </div>
+
+    <div class="sub" style="color:var(--c4)">Ключевые нутриенты и контрацепция</div>
+    <div class="grid">
+      <details class="card d4"><summary><b>Витамин D</b><span class="dose">600 МЕ/сут (базовая)</span></summary>
+        <div class="body">
+          <span class="lab">Зачем</span><p>Кости, мышцы, иммунитет и восстановление после родов.</p>
+          <span class="lab">Приём</span><p>Базовая потребность взрослой женщины — 600 МЕ/сут (15 мкг); более высокие дозы применяются индивидуально. Колекальциферол (D3), с жирной пищей, ежедневно. Учитывайте витамин D во всех комплексах.</p>
+          <span class="lab">Кому особенно нужен анализ</span><p>Если мало бываете на солнце, есть лишний вес или раньше был дефицит — обсудите, нужно ли сдать 25(OH)D. Цель — 30–60 нг/мл, дефицит <20 нг/мл.</p>
+          <span class="season-mini"><span class="smt">Сезонная шкала витамина D (средняя полоса РФ)</span>
+            <span class="smrow">
+              <span class="smc off"><span class="smn">Янв</span><span class="sms">нет</span></span><span class="smc off"><span class="smn">Фев</span><span class="sms">нет</span></span><span class="smc off"><span class="smn">Мар</span><span class="sms">мало</span></span><span class="smc low"><span class="smn">Апр</span><span class="sms">слабо</span></span><span class="smc on"><span class="smn">Май</span><span class="sms">работает</span></span><span class="smc on"><span class="smn">Июн</span><span class="sms">работает</span></span><span class="smc on"><span class="smn">Июл</span><span class="sms">работает</span></span><span class="smc on"><span class="smn">Авг</span><span class="sms">работает</span></span><span class="smc low"><span class="smn">Сен</span><span class="sms">слабеет</span></span><span class="smc off"><span class="smn">Окт</span><span class="sms">мало</span></span><span class="smc off"><span class="smn">Ноя</span><span class="sms">нет</span></span><span class="smc off"><span class="smn">Дек</span><span class="sms">нет</span></span>
+            </span>
+            <span class="smleg">
+              <span><i class="ln"></i> Май–август: солнце даёт витамин D — при достаточном пребывании на улице добавка часто не нужна</span>
+              <span><i class="lm"></i> Апрель / сентябрь: синтез слабый — поддержка препаратом D3</span>
+              <span><i class="lo"></i> Октябрь–март: синтеза практически нет — профилактический приём D3</span>
+            </span>
+            <span class="ru-food" style="margin-top:9px">Даже летом синтез снижают крем, одежда, нахождение в помещении, смуглая кожа и лишний вес — поэтому многим в РФ D3 показан круглый год. Точную дозу определяет врач по 25(OH)D (цель 30–60 нг/мл). На Севере «зелёное окно» короче, на юге длиннее.</span></span>
+          <span class="src"><a href="https://www.endocrincentr.ru/sites/default/files/specialists/science/clinic-recomendations/kr_deficit_vitamina_d_2021.pdf" target="_blank" rel="noopener">КР РАЭ по витамину D</a></span></div>
+      </details>
+      <details class="card d4"><summary><b>Йод</b><span class="dose">150 мкг/сут</span></summary>
+        <div class="body">
+          <span class="lab">Зачем</span><p>Нормальная работа щитовидной железы (вне беременности и ГВ потребность ниже, чем при планировании).</p>
+          <span class="lab">Источник</span><p>Основной — йодированная соль в повседневной готовке.</p>
+          <span class="lab">Осторожно</span><p>При заболеваниях щитовидной железы или приёме левотироксина препараты йода принимайте только после консультации.</p>
+          <span class="src"><a href="https://www.who.int/teams/nutrition-and-food-safety/databases/vitamin-and-mineral-nutrition-information-system" target="_blank" rel="noopener">ВОЗ: йод</a></span></div>
+      </details>
+      <details class="card d4"><summary><b>Железо</b><span class="dose">по ОАК + ферритину</span></summary>
+        <div class="body">
+          <span class="lab">Зачем</span><p>После родов, особенно при кровопотере или кесаревом, запасы железа часто снижены, что даёт усталость и слабость.</p>
+          <span class="lab">На что смотреть</span><p>ОАК + ферритин (дефицит <30 мкг/л). По FIGO 2025 послеродовый скрининг особенно показан при кровопотере ≥500 мл или выраженных симптомах.</p>
+          <span class="lab">Приём</span><p>Препараты железа — по назначению врача; лучше натощак или с витамином C.</p>
+          <span class="evi"><span class="tag">2023–2024</span><b>Внутривенное железо после кровопотери.</b> При тяжёлой послеродовой анемии (особенно после кесарева или кровопотери ≥500 мл) или непереносимости таблеток в/в железо восстанавливает гемоглобин быстрее перорального (мета-анализ 15 РКИ: +≈1 г/дл к 6-й неделе) и снижает усталость. Решение принимает врач.</span>
+          <span class="src"><a href="https://obgyn.onlinelibrary.wiley.com/doi/full/10.1002/ijgo.70529" target="_blank" rel="noopener">FIGO 2025: анемия</a> · <a href="https://journals.lww.com/greenjournal/fulltext/2023/06000/intravenous_iron_compared_with_oral_iron.5.aspx" target="_blank" rel="noopener">Obstet Gynecol 2023</a></span></div>
+      </details>
+      <details class="card d4"><summary><b>Омега-3</b><span class="dose">1–2% ккал рациона</span></summary>
+        <div class="body">
+          <span class="lab">Зачем</span><p>Сердце, сосуды и восстановление. Ориентир по потребности — 1–2% энергетической ценности рациона.</p>
+          <span class="lab">Источники</span><p>Жирная морская рыба (сардина, скумбрия, лосось, сельдь), растительные масла, орехи и семена. Если рыбу не едите или рацион ограничен — обсудите с врачом добавку и содержание ЭПК и ДГК.</p>
+          <span class="evi"><span class="tag">Новые данные</span><b>Омега-3 и настроение.</b> По мета-анализам омега-3 умеренно улучшают симптомы перинатальной депрессии, особенно формулы с преобладанием EPA (EPA:DHA ≥1.5). Это поддержка, а не замена терапии — при стойко сниженном настроении обратитесь к врачу.</span>
+          <span class="src"><a href="https://www.nature.com/articles/s41398-020-00886-3" target="_blank" rel="noopener">Translational Psychiatry (мета-анализ)</a> · <a href="https://www.cochranelibrary.com/cdsr/doi/10.1002/14651858.CD003402.pub3/full" target="_blank" rel="noopener">Cochrane</a></span></div>
+      </details>
+      <details class="card d4"><summary><b>Белок</b><span class="dose">индивидуально, с учётом рациона</span></summary>
+        <div class="body">
+          <span class="lab">Зачем</span><p>Восстановление мышц, кожи, волос и иммунитета после родов. Потребность зависит от возраста, массы тела и физической активности.</p>
+          <span class="lab">Как</span><p>Добавляйте белковый продукт в каждый основной приём пищи: яйца, рыба, мясо, птица, творог или бобовые. Одна порция — примерно с ладонь.</p>
+          <span class="src"><a href="https://www.rospotrebnadzor.ru/" target="_blank" rel="noopener">МР 2.3.1.0253-21</a></span></div>
+      </details>
+      <details class="card d4"><summary><b>Контрацепция</b><span class="dose">до возобновления половой жизни</span></summary>
+        <div class="body">
+          <span class="lab">Зачем</span><p>Беременность может наступить ещё до первой менструации после родов.</p>
+          <span class="lab">Что делать</span><p>Обсудите с врачом подходящий и безопасный для вас метод и начните его заранее. Выбор зависит от срока после родов и сопутствующих состояний.</p>
+          <span class="src"><a href="https://www.who.int/publications/i/item/9789241549158" target="_blank" rel="noopener">ВОЗ MEC</a></span></div>
+      </details>
+    </div>
+
+    <div class="sub" style="color:var(--c4)">Российский контекст — почему это особенно важно у нас</div>
+    <div class="ru ru4">
+      <div class="rt"><span class="badge">Россия</span>Климат, продукты и дефициты при восстановлении</div>
+      <div class="ritem"><span class="ic">D</span><div><b>Витамин D для восстановления.</b> В наших широтах с осени по весну синтез в коже почти не идёт, дефицит — у половины взрослых. После родов D3 поддерживает кости, мышцы и иммунитет; при лишнем весе или дефиците в прошлом — обсудите анализ 25(OH)D.</div></div>
+      <div class="ritem"><span class="ic">I</span><div><b>Йод 150 мкг — через йодированную соль.</b> Вне ГВ потребность ниже, но фоновый дефицит в РФ сохраняется: используйте йодированную соль в повседневной готовке.</div></div>
+      <div class="ritem"><span class="ic">Fe</span><div><b>Железо после кровопотери.</b> Анемия очень частая, а кесарево или кровопотеря в родах усугубляют дефицит. При слабости и выпадении волос — ОАК + ферритин.</div></div>
+      <div class="ritem"><span class="ic">Б</span><div><b>Белок и омега-3 из привычных продуктов.</b> Творог, яйца, курица, бобовые — для восстановления; сельдь и скумбрия — для омега-3. Дорогие продукты не обязательны.</div></div>
+      <span class="src">Источники: <a href="https://rg.ru/2024/04/17/reg-szfo/issledovanie-nehvatka-vitamina-d-obnaruzhena-u-51-rossiian.html" target="_blank" rel="noopener">Инвитро, 2023–2024</a> · <a href="https://medvestnik.ru/content/medarticles/Sovremennaya-farmakoterapiya-jelezodeficitnyh-sostoyanii.html" target="_blank" rel="noopener">Распространённость ЖДА в РФ (Росстат)</a></span>
+    </div>
+
+    <div class="sub" style="color:var(--c4)">Красные флаги по срокам после родов</div>
+    <p class="intro" style="margin-bottom:12px">Сроки — ориентир. Всегда сообщайте врачу, что рожали в течение последнего года.</p>
+    <div class="flags">
+      <div class="fbox now"><div class="fhead"><b>Скорая (в любой срок)</b><span class="term">0–6 нед и позже</span></div>
+        <ul>
+          <li><b>Сильное кровотечение:</b> прокладка пропитывается за час, крупные сгустки.</li>
+          <li><b>Температура ≥38 °C</b> с ознобом, боль внизу живота, зловонные выделения — эндометрит.</li>
+          <li><b>Одышка в покое, боль за грудиной, частое сердцебиение, обморок.</b></li>
+          <li><b>Боль, отёк, покраснение одной ноги</b> — возможен тромбоз.</li>
+          <li><b>Резкая или нарастающая головная боль, нарушения зрения, сильные отёки</b> — риск послеродовой преэклампсии (до 6 недель).</li>
+        </ul>
+        <span class="act">→ Скорая 103 / 112 или приёмное отделение.</span></div>
+      <div class="fbox early"><div class="fhead"><b>Раннее восстановление</b><span class="term">первые 6 недель</span></div>
+        <ul>
+          <li>Кровянистые выделения должны постепенно светлеть. Если усилились, стали ярко-красными или появился неприятный запах — срочно.</li>
+          <li>Боль, покраснение или выделения из шва (после кесарева или разрыва).</li>
+        </ul>
+        <span class="act">→ Срочный приём акушера-гинеколога.</span></div>
+      <div class="fbox late"><div class="fhead"><b>Отсроченные осложнения</b><span class="term">6 недель – 1 год</span></div>
+        <ul>
+          <li>Сохраняются сильная слабость, головокружение, одышка, выпадение волос, сильная усталость — ОАК + ферритин, проверить щитовидную железу.</li>
+          <li>Выделения не прекращаются спустя 6–8 недель.</li>
+          <li>Повышенное давление и отёки — преэклампсия возможна и в первые недели после родов.</li>
+        </ul>
+        <span class="act">→ Плановый приём; при давлении и зрении — срочно.</span></div>
+      <div class="fbox mind"><div class="fhead"><b>Эмоциональное состояние</b><span class="term">первый год</span></div>
+        <ul>
+          <li>Подавленность, тревога, плаксивость, чувство вины или отчуждённости от ребёнка дольше 2 недель — послеродовая депрессия.</li>
+          <li><b>Мысли о причинении вреда себе или ребёнку — обращение немедленно.</b></li>
+        </ul>
+        <span class="act">→ Врач или психолог; при мыслях о вреде — скорая/кризисная линия немедленно.</span></div>
+    </div>
+  </section>
+
+  <!-- ===== РОССИЙСКИЙ КОНТЕКСТ ===== -->
+  <div class="ru-ctx" id="russia">
+    <h2>Российский контекст: климат, продукты, дефициты</h2>
+    <p>Почему дозы выше «среднемировых» рекомендаций оправданы именно в России: большая часть страны лежит в северных широтах с долгой зимой и слабой инсоляцией, а почвы бедны йодом. Это отражается на распространённости дефицитов у женщин репродуктивного возраста.</p>
+    <div class="stat-grid">
+      <div class="stat s-d"><div class="big cd">≈51–72%</div>
+        <div class="cap">Недостаток витамина D</div>
+        <p>По данным лабораторного анализа >1,1 млн россиян (2023–2024) уровень 25(OH)D ниже нормы примерно у половины; в многоцентровом регистровом исследовании (широты 45–70°) дефицит и недостаточность — у 72,1%. С ноября по март кожа практически не синтезирует витамин D независимо от времени на солнце.</p>
+        <span class="src"><a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8926136/" target="_blank" rel="noopener">Суплотова и соавт., «Проблемы эндокринологии»</a> · <a href="https://www.invitro.ru/moscow/about/press_relizes/nekhvatka-vitamina-d-obnaruzhena-u-51-rossiyan/" target="_blank" rel="noopener">Инвитро, 2024</a></span></div>
+      <div class="stat s-i"><div class="big ci">≈80 мкг</div>
+        <div class="cap">Реальное потребление йода в сутки</div>
+        <p>При норме 150 мкг (вне беременности) и 200–250 мкг (беременность и ГВ). Вся территория РФ признана йододефицитной; йодированную соль использует менее 30% населения. Поэтому при планировании и ГВ обычно нужен препарат калия йодида, а не только соль.</p>
+        <span class="src"><a href="https://www.endocrincentr.ru/news/enc-za-profilaktiku-yododeficitnyh-zabolevaniy-na-osnove-federalnogo-zakona" target="_blank" rel="noopener">НМИЦ эндокринологии</a></span></div>
+      <div class="stat s-fe"><div class="big cfe">каждая 3-я</div>
+        <div class="cap">Анемия у женщин и беременных</div>
+        <p>По оценкам ВОЗ, анемией страдают около 30% женщин репродуктивного возраста и 37% беременных в мире; в России распространённость анемии беременных выросла за последние десятилетия, и до 9 из 10 случаев — железодефицитные. После родов и кровопотери запасы железа снижены ещё сильнее.</p>
+        <span class="src"><a href="https://www.who.int/ru/news-room/fact-sheets/detail/anaemia" target="_blank" rel="noopener">ВОЗ: анемия (2025)</a></span></div>
+      <div class="stat s-fish"><div class="big cfish">2 р/нед</div>
+        <div class="cap">Рыба как источник D и омега-3</div>
+        <p>Доступные в РФ источники витамина D и ДГК — атлантическая сельдь, скумбрия, сардина, форель, сёмга; печень трески; яичный желток. Жирная морская рыба дважды в неделю покрывает и омега-3, и часть витамина D — но в тёмные месяцы её обычно недостаточно без добавки D3.</p>
+        <span class="src"><a href="https://minzdrav.gov.ru/opendata/7707778246-normpotrebproduct/visual" target="_blank" rel="noopener">Рацнормы потребления, Минздрав</a></span></div>
+    </div>
+    <div class="ru-note"><b>Практический вывод для России.</b> Витамин D почти всем нужен в виде добавки D3 круглый год (особенно октябрь–март), йод при планировании и ГВ — препаратом, а не только йодированной солью, а запасы железа стоит проверять по ферритину заранее. Это не «перестраховка», а поправка на климат и питание в наших широтах.</div>
+  </div>
+
+  <!-- ===== ТАБЛИЦА ===== -->
+  <div class="compare" id="compare">
+    <h2>Дозировки: все сценарии рядом</h2>
+    <p>Сводные ориентиры из клинических рекомендаций. Точные дозы и необходимость препаратов определяет врач по результатам анализов и факторам риска.</p>
+    <div class="table-scroll">
+      <table>
+        <thead><tr>
+          <th>Нутриент</th>
+          <th class="h1">ГВ + планирую</th>
+          <th class="h2">ГВ, не планирую</th>
+          <th class="h3">Без ГВ, планирую</th>
+          <th class="h4">Без ГВ, не планирую</th>
+        </tr></thead>
+        <tbody>
+          <tr><th>Фолиевая кислота</th><td>400–800 мкг/сут</td><td>—</td><td>400–800 мкг/сут</td><td>—</td></tr>
+          <tr><th>Фолаты (лактация)</th><td>500 мкг/сут*</td><td>500 мкг/сут*</td><td>—</td><td>—</td></tr>
+          <tr><th>Холин</th><td>≈450 мг (из еды)</td><td>≈550 мг (из еды)</td><td>≈450 мг (из еды)</td><td>из еды</td></tr>
+          <tr><th>Йод (калия йодид)</th><td>290 мкг/сут (ГВ)</td><td>290 мкг/сут (ГВ)</td><td>200 мкг/сут</td><td>150 мкг/сут</td></tr>
+          <tr><th>Витамин D</th><td>600 МЕ/сут*</td><td>600 МЕ/сут*</td><td>600 МЕ/сут*</td><td>600 МЕ/сут*</td></tr>
+          <tr><th>Кальций</th><td>≈1400 мг с пищей</td><td>≈1400 мг с пищей</td><td>по рациону</td><td>по рациону</td></tr>
+          <tr><th>Белок</th><td>+40/+30 г при ГВ</td><td>+40/+30 г при ГВ</td><td>по рациону</td><td>индивидуально</td></tr>
+          <tr><th>Омега-3 / ДГК</th><td>ДГК ≈200 мг (рыба)</td><td>ДГК ≈200 мг (рыба)</td><td>рыба 2 р/нед</td><td>1–2% ккал (рыба)</td></tr>
+          <tr><th>Железо</th><td colspan="4">по результатам ОАК + ферритина (дефицит — ферритин &lt;30 мкг/л); при тяжёлой анемии или непереносимости таблеток — в/в железо по назначению врача</td></tr>
+          <tr><th>Контрацепция</th><td>до активного планирования</td><td>совместимая с ГВ</td><td>—</td><td>до возобновления половой жизни</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="font-size:13px;color:var(--ink-soft);margin-top:10px">* С учётом пищи и добавок — это базовая физиологическая потребность (МР 2.3.1.0253-21), а не обязательная доза препарата. Более высокие дозы назначают индивидуально по анализам и факторам риска.</p>
+    <div class="flag" style="margin-top:14px"><b>Важно про омега-3 и кальций.</b> КР РФ «Нормальная беременность» (2024) не рекомендуют рутинный приём препаратов омега-3 всем беременным, а препараты кальция — только в группах риска (например, при риске преэклампсии и низком потреблении кальция, ≈1 г/сут). Базовый ориентир для всех — получать эти нутриенты из питания.</div>
+  </div>
+
+  <!-- ===== ИСТОЧНИКИ ===== -->
+  <div class="sources" id="sources">
+    <h2>Источники и новые исследования</h2>
+    <p>Все рекомендации основаны на действующих клинических документах и рецензируемых публикациях, с акцентом на российские эпидемиологические данные (климат северных широт, эндемичный йододефицит, распространённость анемии). Ссылки ведут на оригиналы.</p>
+    <div class="src-grid">
+      <div class="src-card">
+        <div class="kicker">Российские исследования и контекст</div>
+        <ul>
+          <li><span class="y">2024</span> · <a href="https://rg.ru/2024/04/17/reg-szfo/issledovanie-nehvatka-vitamina-d-obnaruzhena-u-51-rossiian.html" target="_blank" rel="noopener">Инвитро: дефицит витамина D у 51% россиян</a> (1,1 млн анализов, март 2023 – март 2024).</li>
+          <li><span class="y">2021</span> · <a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8926136/" target="_blank" rel="noopener">Суплотова Л.А. и соавт.: регистровое исследование дефицита витамина D в регионах РФ</a> (45–70° с.ш., дефицит/недостаточность у 72%).</li>
+          <li><span class="y">2020</span> · <a href="https://www.probl-endojournals.ru/jour/article/view/12693" target="_blank" rel="noopener">Платонова Н.М. и соавт.: витамин D и беременность в центральных регионах РФ</a> (дефицит у ~47% беременных).</li>
+          <li><span class="y">2022</span> · <a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9762532/" target="_blank" rel="noopener">Профилактика йододефицита в РФ</a> (фактическое потребление 40–80 мкг при норме 150–250).</li>
+          <li><span class="y">2023</span> · <a href="https://aig-journal.ru/articles/Latentnyi-deficit-jeleza-i-jelezo-deficitnaya-anemiya-u-jenshin-s-obilnymi-menstruaciyami.html" target="_blank" rel="noopener">Латентный дефицит железа у женщин</a> («Акушерство и гинекология», 2023).</li>
+          <li><span class="y">—</span> · <a href="https://77.rospotrebnadzor.ru/index.php/press-centr/186-press-centr/11254-o-profilaktike-jododefitsita" target="_blank" rel="noopener">Роспотребнадзор: нормы йода (беременные и кормящие 220–290 мкг)</a></li>
+        </ul>
+      </div>
+      <div class="src-card">
+        <div class="kicker">Клинические рекомендации и руководства</div>
+        <ul>
+          <li><span class="y">2024</span> · <a href="https://cr.minzdrav.gov.ru/" target="_blank" rel="noopener">КР «Нормальная беременность» — Минздрав России</a> (утв. 15.02.2024): фолиевая кислота 400–800 мкг, калия йодид 200 мкг (беременность), базовая потребность в витамине D 600 МЕ/сут; омега-3 рутинно не рекомендованы, кальций — по показаниям.</li>
+          <li><span class="y">2021</span> · <a href="https://www.endocrincentr.ru/sites/default/files/specialists/science/clinic-recomendations/kr_deficit_vitamina_d_2021.pdf" target="_blank" rel="noopener">КР РАЭ «Дефицит витамина D у взрослых»</a> — пороги 25(OH)D (дефицит <20, цель 30–60 нг/мл) и схемы доз.</li>
+          <li><span class="y">2021</span> · <a href="https://www.rospotrebnadzor.ru/" target="_blank" rel="noopener">МР 2.3.1.0253-21 (Роспотребнадзор)</a> — нормы физиологических потребностей в энергии и нутриентах.</li>
+          <li><span class="y">2015</span> · <a href="https://www.who.int/publications/i/item/9789241549158" target="_blank" rel="noopener">ВОЗ: медицинские критерии приемлемости методов контрацепции (MEC, 5-е изд.)</a></li>
+          <li><span class="y">2023</span> · <a href="https://www.who.int/health-topics/breastfeeding" target="_blank" rel="noopener">ВОЗ: грудное вскармливание и питание матери</a> (ГВ до 2 лет и дольше).</li>
+          <li><span class="y">2024</span> · <a href="https://www.cdc.gov/hearher/maternal-warning-signs/index.html" target="_blank" rel="noopener">CDC HEAR HER: тревожные симптомы у матери (до года после родов)</a> — основа блоков «красных флагов».</li>
+        </ul>
+      </div>
+      <div class="src-card">
+        <div class="kicker">Новые публикации (2023–2025)</div>
+        <ul>
+          <li><span class="y">2025</span> · <a href="https://obgyn.onlinelibrary.wiley.com/doi/full/10.1002/ijgo.70529" target="_blank" rel="noopener">FIGO: анемия в беременности и профилактика послеродового кровотечения</a>, IJGO, doi 10.1002/ijgo.70529. Ферритин <30 мкг/л = дефицит; ВОЗ в 2024 пересмотрела пороги анемии по триместрам.</li>
+          <li><span class="y">2025</span> · <a href="https://obgyn.onlinelibrary.wiley.com/doi/10.1002/ijgo.70495" target="_blank" rel="noopener">FIGO: прегравидарная подготовка как стратегия профилактики преждевременных родов</a>, doi 10.1002/ijgo.70495.</li>
+          <li><span class="y">2024</span> · <a href="https://obgyn.onlinelibrary.wiley.com/doi/10.1002/ijgo.15446" target="_blank" rel="noopener">FIGO Preconception Checklist: preconception care for mother and baby</a>, IJGO 2024;165:1–8, doi 10.1002/ijgo.15446.</li>
+          <li><span class="y">2024</span> · <a href="https://www.rmj.ru/articles/ginekologiya/Klinicheskie_rekomendacii_Normalynaya_beremennosty_Novaya_versiya/" target="_blank" rel="noopener">Разбор новой версии КР «Нормальная беременность»</a> (РМЖ, Доброхотова Ю.Э. и соавт.).</li>
+          <li><span class="y">2023</span> · <a href="https://www.thelancet.com/journals/langlo/article/PIIS2214-109X(23)00402-3/fulltext" target="_blank" rel="noopener">Lancet Global Health: эффективность рекомендации ВОЗ об интервале между беременностями</a>.</li>
+          <li><span class="y">2018</span> · <a href="https://www.thelancet.com/series/preconception-health" target="_blank" rel="noopener">Lancet, серия Preconception Health</a> — питание и образ жизни до зачатия.</li>
+          <li><span class="y">2018</span> · <a href="https://www.cochranelibrary.com/cdsr/doi/10.1002/14651858.CD003402.pub3/full" target="_blank" rel="noopener">Cochrane: омега-3 при беременности</a> (Middleton et al.).</li>
+          <li><span class="y">2025</span> · <a href="https://www.mdpi.com/2072-6643/17/5/886" target="_blank" rel="noopener">Холин и нейроразвитие: систематический обзор РКИ и наблюдательных исследований</a> (Nutrients 2025).</li>
+          <li><span class="y">2023</span> · <a href="https://journals.viamedica.pl/ginekologia_polska/article/view/105802" target="_blank" rel="noopener">Активные фолаты и холин в прегравидарной подготовке</a> (Ginekologia Polska 2023).</li>
+          <li><span class="y">2023</span> · <a href="https://journals.lww.com/greenjournal/fulltext/2023/06000/intravenous_iron_compared_with_oral_iron.5.aspx" target="_blank" rel="noopener">В/в железо vs пероральное при послеродовой анемии: РКИ</a> (Obstet Gynecol 2023) и <a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10856024/" target="_blank" rel="noopener">сравнение форм в/в железа</a> (J Clin Med 2024).</li>
+          <li><span class="y">2024</span> · <a href="https://www.nature.com/articles/s41398-020-00886-3" target="_blank" rel="noopener">Омега-3 при перинатальной депрессии: эффект при высокой доле EPA</a> (Translational Psychiatry; обзоры Nutrients 2024).</li>
+        </ul>
+      </div>
+      <div class="src-card">
+        <div class="kicker">Российские данные: климат, продукты, дефициты</div>
+        <ul>
+          <li><span class="y">2021</span> · <a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8926136/" target="_blank" rel="noopener">Суплотова Л.А. и соавт. «Дефицит витамина D в России»</a>, «Проблемы эндокринологии» — мультицентровое исследование, широты 45–70°, дефицит/недостаточность у 72,1%.</li>
+          <li><span class="y">2024</span> · <a href="https://www.invitro.ru/moscow/about/press_relizes/nekhvatka-vitamina-d-obnaruzhena-u-51-rossiyan/" target="_blank" rel="noopener">Инвитро: недостаток витамина D у 51% россиян</a> (анализ >1,1 млн тестов, 2023–2024).</li>
+          <li><span class="y">2021</span> · <a href="https://www.endocrincentr.ru/news/enc-za-profilaktiku-yododeficitnyh-zabolevaniy-na-osnove-federalnogo-zakona" target="_blank" rel="noopener">НМИЦ эндокринологии: вся территория РФ йододефицитна</a> (потребление ≈80 мкг/сут, йодированную соль — менее 30%).</li>
+          <li><span class="y">2025</span> · <a href="https://www.who.int/ru/news-room/fact-sheets/detail/anaemia" target="_blank" rel="noopener">ВОЗ: анемия</a> — ≈30% женщин и 37% беременных в мире; в РФ до 9 из 10 случаев анемии — железодефицитные.</li>
+          <li><span class="y">2016</span> · <a href="https://minzdrav.gov.ru/opendata/7707778246-normpotrebproduct/visual" target="_blank" rel="noopener">Рациональные нормы потребления пищевых продуктов</a> (приказ Минздрава № 614).</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <b>Памятка носит информационный характер и не заменяет консультацию врача.</b><br>
+    Подготовлено на основе клинических рекомендаций Минздрава России (2024), ВОЗ (2023), FIGO (2024–2025) и Российского общества акушеров-гинекологов (2025). Версия от 06.2026.
+  </footer>
+</div>
+
+<script>
+(function(){
+  const state={bf:null,plan:null};
+  const map={ "yes|yes":["s1","var(--c1)"], "yes|no":["s2","var(--c2)"], "no|yes":["s3","var(--c3)"], "no|no":["s4","var(--c4)"] };
+  const names={s1:'Раздел 1 · ГВ + планирую',s2:'Раздел 2 · ГВ + пока не планирую',s3:'Раздел 3 · Без ГВ + планирую',s4:'Раздел 4 · Без ГВ + пока не планирую'};
+  const goBtn=document.getElementById('goBtn');
+  document.querySelectorAll('.opts').forEach(group=>{
+    const q=group.dataset.q;
+    group.querySelectorAll('.opt').forEach(btn=>{
+      btn.addEventListener('click',()=>{
+        state[q]=btn.dataset.v;
+        group.querySelectorAll('.opt').forEach(b=>b.setAttribute('aria-pressed', b===btn ? 'true':'false'));
+        if(state.bf&&state.plan){
+          const [id,color]=map[state.bf+'|'+state.plan];
+          goBtn.classList.add('show'); goBtn.style.background=color; goBtn.dataset.target=id;
+          goBtn.textContent='Открыть: '+names[id]+' →';
+        }
+      });
+    });
+  });
+  goBtn.addEventListener('click',()=>{
+    const el=document.getElementById(goBtn.dataset.target); if(!el)return;
+    document.querySelectorAll('.scenario').forEach(s=>s.classList.remove('highlighted'));
+    el.classList.add('highlighted'); el.scrollIntoView({behavior:'smooth',block:'start'});
+    setTimeout(()=>el.classList.remove('highlighted'),2500);
+  });
+  if(location.hash){
+    const el=document.querySelector(location.hash);
+    if(el&&el.classList.contains('scenario')){el.classList.add('highlighted');setTimeout(()=>el.classList.remove('highlighted'),2500);}
+  }
+})();
+</script>
+</body>
+</html>
